@@ -46,7 +46,8 @@ PRODUCT_PACKAGES += \
     vendor_dsp_mountpoint \
     vendor_firmware_mnt_mountpoint \
     vndservicemanager \
-    wpa_supplicant
+    wpa_supplicant \
+    wpa_supplicant.conf
 
 PRODUCT_SYSTEM_PROPERTIES += ro.fastbootd.available=true
 
@@ -90,6 +91,23 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/recovery/init.recovery.qcom.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.qcom.rc \
     $(LOCAL_PATH)/recovery/charger_fstab.qti:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/etc/charger_fstab.qti \
     $(LOCAL_PATH)/recovery/task_profiles.json:$(TARGET_COPY_OUT_RECOVERY)/root/system/etc/task_profiles.json
+
+# Keep the OTA init scripts paired with the Mist HALs under distinct filenames.
+MIST_STOCK_INIT_SCRIPTS := \
+    android.hardware.ir-service.example \
+    android.hardware.sensors-service-multihal \
+    android.hardware.thermal-service.qti \
+    android.hardware.usb-service.qti \
+    android.hardware.usb.gadget-service.qti \
+    android.hardware.wifi-service \
+    memtrack_qti \
+    vendor.qti.hardware.vibrator.service
+PRODUCT_COPY_FILES += $(foreach script,$(MIST_STOCK_INIT_SCRIPTS), \
+    vendor/xiaomi/mist/proprietary/vendor/etc/init/$(script).rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/$(script)_mist.rc)
+
+# The USB gadget service reads the device compositions from ODM after vendor.
+PRODUCT_COPY_FILES += \
+    vendor/xiaomi/mist/proprietary/vendor/etc/usb_compositions.conf:$(TARGET_COPY_OUT_ODM)/etc/usb_compositions.conf
 
 # The boot ramdisk supplies touch drivers. Recovery must carry their firmware.
 MIST_RECOVERY_TOUCH_FIRMWARE := \

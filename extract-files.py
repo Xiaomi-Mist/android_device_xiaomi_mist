@@ -185,6 +185,11 @@ blob_fixups = {
         re.escape("/vendor/bin/hw/android.hardware.wifi-service") + r"(?=\s|$)",
         "/vendor/bin/hw/android.hardware.wifi-service_mist",
     ),
+    # Both interfaces use the platform template plus their respective stock overlays.
+    (
+        "vendor/etc/wifi/p2p_supplicant_overlay.conf",
+        "vendor/etc/wifi/wpa_supplicant_overlay.conf",
+    ): blob_fixup().add_line_if_missing("bss_no_flush_when_down=1"),
     (
         "vendor/etc/audio/sku_parrot/audio_effects_config.xml",
         "vendor/etc/audio/sku_parrot/audio_effects_config_stub.xml",
