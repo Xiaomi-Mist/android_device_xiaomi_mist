@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: Apache-2.0
+
+type vendor_mist_touch_device, dev_type;
+type vendor_mist_display_device, dev_type;
+type vendor_mist_fingerprint_device, dev_type;
+
+allow hal_fingerprint_default vendor_mist_fingerprint_device:chr_file rw_file_perms;
+
+hal_attribute(mist_touchfeature)
+type vendor_mist_touchfeature, domain;
+type vendor_mist_touchfeature_exec, exec_type, vendor_file_type, file_type;
+type vendor_mist_touchfeature_service, hal_service_type, service_manager_type;
+init_daemon_domain(vendor_mist_touchfeature)
+binder_use(vendor_mist_touchfeature)
+hal_server_domain(vendor_mist_touchfeature, hal_mist_touchfeature)
+hal_attribute_service(hal_mist_touchfeature, vendor_mist_touchfeature_service)
+allow vendor_mist_touchfeature vendor_mist_touch_device:chr_file rw_file_perms;
+hal_client_domain(hal_fingerprint_default, hal_mist_touchfeature)
+binder_call(hal_fingerprint_default, vendor_mist_touchfeature)
+
+hal_attribute(mist_displayfeature)
+type vendor_mist_displayfeature, domain;
+type vendor_mist_displayfeature_exec, exec_type, vendor_file_type, file_type;
+type vendor_mist_displayfeature_service, hal_service_type, service_manager_type;
+init_daemon_domain(vendor_mist_displayfeature)
+binder_use(vendor_mist_displayfeature)
+hal_server_domain(vendor_mist_displayfeature, hal_mist_displayfeature)
+hal_attribute_service(hal_mist_displayfeature, vendor_mist_displayfeature_service)
+allow vendor_mist_displayfeature vendor_mist_display_device:chr_file rw_file_perms;
+
+hal_attribute(mist_charge)
+type vendor_mist_charge, domain;
+type vendor_mist_charge_exec, exec_type, vendor_file_type, file_type;
+type vendor_mist_charge_service, hal_service_type, service_manager_type;
+init_daemon_domain(vendor_mist_charge)
+binder_use(vendor_mist_charge)
+hal_server_domain(vendor_mist_charge, hal_mist_charge)
+hal_attribute_service(hal_mist_charge, vendor_mist_charge_service)
+r_dir_file(vendor_mist_charge, vendor_sysfs_battery_supply)
+
+hal_attribute(mist_citsensor)
+type vendor_mist_citsensor, domain;
+type vendor_mist_citsensor_exec, exec_type, vendor_file_type, file_type;
+type vendor_mist_citsensor_service, hal_service_type, service_manager_type;
+init_daemon_domain(vendor_mist_citsensor)
+binder_use(vendor_mist_citsensor)
+hal_server_domain(vendor_mist_citsensor, hal_mist_citsensor)
+hal_attribute_service(hal_mist_citsensor, vendor_mist_citsensor_service)
+hal_client_domain(hal_graphics_composer_default, hal_mist_citsensor)
+hal_client_domain(vendor_mist_citsensor, hal_sensors)
+binder_call(hal_graphics_composer_default, vendor_mist_citsensor)

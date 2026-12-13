@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: Apache-2.0
+
+# Adreno's EGL and Vulkan libraries have vendor-specific names.
+ro.hardware.egl=adreno
+ro.hardware.vulkan=adreno
+
+# The stock radio stack exposes two SIM slots on the global model.
+persist.radio.multisim.config=dsds
+
+# Parameters used by the stock optical fingerprint HAL and its panel.
+ro.hardware.fp.fod=true
+ro.hardware.fp.fod.location=low
+ro.hardware.fp.fod.touch.ctl.version=2.0
+ro.hardware.fp.fod.lowlight.lux.threshold=3
+ro.hardware.fp.fod.lowlight.brightness.threshold=411
+ro.hardware.fp.mievent=true
+ro.vendor.localhbm.enable=true
+ro.vendor.display.fod_monitor_default_fps=120
+persist.vendor.sys.fp.expolevel=0x88
+persist.vendor.sys.fp.fod.location.X_Y=451,2109
+persist.vendor.sys.fp.fod.size.width_height=178,178

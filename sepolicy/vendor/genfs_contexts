@@ -1,0 +1,18 @@
+recovery_only(`
+  genfscon sysfs /devices/platform/soc/ae00000.qcom,mdss_mdp/backlight/panel0-backlight/max_brightness u:object_r:sysfs_leds:s0
+  genfscon sysfs /devices/platform/soc/ae00000.qcom,mdss_mdp/backlight/panel0-backlight/brightness u:object_r:sysfs_leds:s0
+  genfscon sysfs /devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,ucsi/power_supply/ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1/type u:object_r:sysfs_batteryinfo:s0
+  genfscon sysfs /devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,ucsi/power_supply/ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1/online u:object_r:sysfs_batteryinfo:s0
+  genfscon sysfs /devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,ucsi/power_supply/ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1/current_max u:object_r:sysfs_batteryinfo:s0
+  genfscon sysfs /devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,ucsi/power_supply/ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1/voltage_max u:object_r:sysfs_batteryinfo:s0
+  genfscon sysfs /devices/virtual/block/ram u:object_r:vendor_mist_recovery_ram_block:s0
+')
+
+genfscon sysfs /class/qcom-battery/pd_verifed u:object_r:vendor_mist_battery_auth_sysfs:s0
+genfscon sysfs /class/qcom-battery/request_vdm_cmd u:object_r:vendor_mist_battery_auth_sysfs:s0
+genfscon sysfs /class/qcom-battery/verify_process u:object_r:vendor_mist_battery_auth_sysfs:s0
+genfscon sysfs /class/qcom-battery/pdo2 u:object_r:vendor_mist_battery_auth_sysfs:s0
+genfscon sysfs /class/qcom-battery/adapter_id u:object_r:vendor_mist_battery_auth_sysfs:s0
+genfscon sysfs /class/qcom-battery/adapter_svid u:object_r:vendor_mist_battery_auth_sysfs:s0
+genfscon sysfs /class/qcom-battery/current_state u:object_r:vendor_mist_battery_auth_sysfs:s0
+genfscon sysfs /class/qcom-battery/real_type u:object_r:vendor_mist_battery_auth_sysfs:s0

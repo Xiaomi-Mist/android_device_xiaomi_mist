@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+
+vendor.xiaomi.hardware.displayfeature_aidl.IDisplayFeature/default    u:object_r:vendor_mist_displayfeature_service:s0
+vendor.xiaomi.hardware.micharge.IMiCharge/default    u:object_r:vendor_mist_charge_service:s0
+vendor.xiaomi.hw.touchfeature.ITouchFeature/default    u:object_r:vendor_mist_touchfeature_service:s0
+vendor.xiaomi.sensor.citsensorservice.ICitSensorService/default    u:object_r:vendor_mist_citsensor_service:s0

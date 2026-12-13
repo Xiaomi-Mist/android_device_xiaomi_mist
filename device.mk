@@ -1,0 +1,106 @@
+# SPDX-License-Identifier: Apache-2.0
+
+LOCAL_PATH := device/xiaomi/mist
+
+$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch_with_vendor_ramdisk.mk)
+$(call inherit-product, hardware/qcom-caf/common/common.mk)
+
+PRODUCT_SHIPPING_API_LEVEL := 36
+PRODUCT_USE_DYNAMIC_PARTITIONS := true
+PRODUCT_VIRTUAL_AB_COMPRESSION_METHOD := lz4
+PRODUCT_MAX_PAGE_SIZE_SUPPORTED := 4096
+TARGET_USES_VULKAN := true
+
+PRODUCT_SOONG_NAMESPACES += hardware/qcom-caf/bootctrl
+
+PRODUCT_PACKAGES += \
+    MistFrameworkOverlay \
+    MistTelephonyOverlay \
+    NfcNci \
+    Tag \
+    android.hardware.boot-service.qti \
+    android.hardware.boot-service.qti.recovery \
+    android.hardware.fastboot-service.example_recovery \
+    android.hardware.health-service.qti \
+    android.hardware.health-service.qti_recovery \
+    audio.bluetooth.default \
+    audio.r_submix.default \
+    audio.usb.default \
+    extphonelib \
+    extphonelib.xml \
+    fastbootd \
+    firmware_wlanmdsp.otaupdate_symlink \
+    hostapd \
+    hwservicemanager \
+    ims-ext-common \
+    ims_ext_common.xml \
+    mist-load-modules \
+    qti-telephony-hidl-wrapper \
+    qti-telephony-utils \
+    qti_telephony_hidl_wrapper.xml \
+    qti_telephony_utils.xml \
+    update_engine \
+    update_engine_sideload \
+    update_verifier \
+    vendor_bt_firmware_mountpoint \
+    vendor_dsp_mountpoint \
+    vendor_firmware_mnt_mountpoint \
+    vndservicemanager \
+    wpa_supplicant
+
+PRODUCT_SYSTEM_PROPERTIES += ro.fastbootd.available=true
+
+MIST_FEATURES := \
+    android.hardware.biometrics.face \
+    android.hardware.bluetooth \
+    android.hardware.bluetooth_le \
+    android.hardware.camera.flash-autofocus \
+    android.hardware.camera.front \
+    android.hardware.camera.full \
+    android.hardware.camera.raw \
+    android.hardware.consumerir \
+    android.hardware.fingerprint \
+    android.hardware.location.gps \
+    android.hardware.nfc \
+    android.hardware.nfc.hce \
+    android.hardware.nfc.hcef \
+    android.hardware.nfc.uicc \
+    android.hardware.se.omapi.uicc \
+    android.hardware.sensor.accelerometer \
+    android.hardware.sensor.compass \
+    android.hardware.sensor.light \
+    android.hardware.sensor.proximity \
+    android.hardware.sensor.stepcounter \
+    android.hardware.sensor.stepdetector \
+    android.hardware.telephony.ims \
+    android.hardware.touchscreen.multitouch.jazzhand \
+    android.hardware.usb.accessory \
+    android.hardware.usb.host \
+    android.hardware.wifi \
+    android.hardware.wifi.direct \
+    android.hardware.wifi.passpoint
+PRODUCT_COPY_FILES += $(foreach feature,$(MIST_FEATURES), \
+    frameworks/native/data/etc/$(feature).xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/$(feature).xml)
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/rootdir/init.qcom.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.qcom.rc \
+    $(LOCAL_PATH)/rootdir/ueventd.rc:$(TARGET_COPY_OUT_VENDOR)/ueventd.rc \
+    $(LOCAL_PATH)/rootdir/fstab.qcom:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.qcom \
+    $(LOCAL_PATH)/rootdir/fstab.qcom:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.qcom \
+    $(LOCAL_PATH)/recovery/init.recovery.qcom.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.qcom.rc \
+    $(LOCAL_PATH)/recovery/charger_fstab.qti:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/etc/charger_fstab.qti \
+    $(LOCAL_PATH)/recovery/task_profiles.json:$(TARGET_COPY_OUT_RECOVERY)/root/system/etc/task_profiles.json
+
+# The boot ramdisk supplies touch drivers. Recovery must carry their firmware.
+MIST_RECOVERY_TOUCH_FIRMWARE := \
+    focaltech_ts_fw_sanxing.bin \
+    focaltech_ts_fw_sanxing1.bin \
+    focaltech_ts_fw_sanxing2.bin \
+    focaltech_ts_fw_sanxing3.bin \
+    focaltech_ts_fw_sanxing4.bin \
+    goodix_cfg_group.bin \
+    goodix_firmware.bin
+PRODUCT_COPY_FILES += $(foreach firmware,$(MIST_RECOVERY_TOUCH_FIRMWARE), \
+    vendor/xiaomi/mist/proprietary/vendor/firmware/$(firmware):$(TARGET_COPY_OUT_RECOVERY)/root/system/etc/firmware/$(firmware))
+
+$(call inherit-product, vendor/xiaomi/mist/mist-vendor.mk)

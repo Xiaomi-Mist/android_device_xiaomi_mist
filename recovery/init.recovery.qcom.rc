@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: Apache-2.0
+
+on early-init
+    write /proc/sys/kernel/firmware_config/force_sysfs_fallback 1
+
+on init
+    # Qualcomm's recovery health service replaces the standalone charger.
+    stop charger
+    write /sys/class/backlight/panel0-backlight/brightness 200
+    setprop sys.usb.configfs 1
+    setprop sys.usb.controller ${ro.boot.usbcontroller:-a600000.dwc3}
+
+# PMIC GLINK uses LPASS on mist. Recovery ueventd searches /firmware/image,
+# so mount the active modem slot there before asking the loader to boot ADSP.
+on fs
+    wait /dev/block/platform/soc/${ro.boot.bootdevice} 2
+    symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
+    wait /dev/block/bootdevice/by-name/modem${ro.boot.slot_suffix} 2
+    mkdir /firmware 0755 root root
+    mount_all /vendor/etc/charger_fstab.qti --early
+    wait /firmware/image/adsp.mdt 2
+    wait /sys/kernel/boot_adsp/boot 2
+    write /sys/kernel/boot_adsp/boot 1
+    wait /sys/class/power_supply/battery/capacity 10
+
+    # The USB-C role switch is another client of PMIC GLINK.
+    wait /sys/bus/platform/devices/${ro.boot.usb.dwc3_msm:-a600000.ssusb}/mode 5
+    write /sys/bus/platform/devices/${ro.boot.usb.dwc3_msm:-a600000.ssusb}/mode peripheral
+    wait /sys/class/udc/${ro.boot.usbcontroller:-a600000.dwc3} 5
+
+on boot
+    # The A/B installer waits for this service. Recovery starts the hal class only.
+    start vendor.boot-qti

@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: Apache-2.0
+
+on init
+    symlink /dev/block/platform/${ro.boot.boot_devices} /dev/block/bootdevice
+    setprop sys.usb.controller ${ro.boot.usbcontroller:-a600000.dwc3}
+
+on fs
+    mount_all --early
+
+on post-fs
+    exec u:r:vendor_modprobe:s0 -- /vendor/bin/mist-load-modules
+
+on late-fs
+    mount_all --late
+
+on post-fs-data
+    mkdir /data/vendor/audio 0770 audio audio
+    mkdir /data/vendor/audio/acdbdata 0770 media audio
+    mkdir /data/vendor/audio/acdbdata/delta 0770 media audio
+    mkdir /data/vendor/audio_dsp 0770 media media
+    mkdir /data/vendor/bluetooth 0770 bluetooth bluetooth
+    mkdir /data/vendor/camera 0770 camera camera
+    mkdir /data/vendor/display 0770 system graphics
+    mkdir /data/vendor/firmware 0771 system system
+    mkdir /data/vendor/location 0770 gps gps
+    mkdir /data/vendor/location/mq 0770 gps gps
+    mkdir /data/vendor/location/xtwifi 0770 gps gps
+    mkdir /data/vendor/nfc 0770 nfc nfc
+    mkdir /data/vendor/nfc/param 0770 nfc nfc
+    mkdir /data/vendor/nfc_socket 0770 nfc nfc
+    mkdir /data/vendor/radio 0770 system radio
+    mkdir /data/vendor/sensors 0770 system system
+    mkdir /data/vendor/thermal 0771 root system
+    mkdir /data/vendor/thermal/config 0771 root system
+
+on early-boot
+    write /sys/kernel/boot_adsp/boot 1

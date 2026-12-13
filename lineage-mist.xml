@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest>
+    <remote name="xiaomi-mist" fetch="https://github.com/" />
+    <project name="Xiaomi-Mist/android_device_xiaomi_mist" path="device/xiaomi/mist"
+             remote="xiaomi-mist" revision="refs/heads/lineage-24.0" />
+    <project name="Xiaomi-Mist/android_vendor_xiaomi_mist" path="vendor/xiaomi/mist"
+             remote="xiaomi-mist" revision="refs/heads/lineage-24.0" />
+    <project name="Xiaomi-Mist/android_kernel_xiaomi_mist" path="kernel/xiaomi/mist"
+             remote="xiaomi-mist" revision="refs/heads/lineage-24.0" />
+</manifest>

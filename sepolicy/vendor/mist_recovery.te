@@ -1,0 +1,35 @@
+# Stock recovery mounts the active modem partition read-only to load LPASS.
+# Keep permissions limited to its firmware mount and the observed control nodes.
+recovery_only(`
+  type vendor_mist_recovery_firmware_file, file_type, contextmount_type, vendor_file_type;
+  type vendor_mist_recovery_ram_block, fs_type, sysfs_type;
+
+  allow vendor_mist_recovery_firmware_file self:filesystem associate;
+  allow init vendor_mist_recovery_firmware_file:filesystem { getattr mount relabelfrom };
+  allow init vendor_sysfs_boot_adsp:file { getattr open write };
+  allow init vendor_sysfs_usb_device:file { getattr open write };
+
+  # The UI traverses the labeled power-supply directory to read capacity.
+  allow recovery sysfs_batteryinfo:dir search;
+
+  # ueventd restores normal scheduling priority after launching in recovery.
+  allow ueventd self:capability sys_nice;
+
+  # The recovery volume manager replays block-device uevents during coldboot.
+  allow recovery { sysfs_loop vendor_mist_recovery_ram_block }:dir r_dir_perms;
+  allow recovery { sysfs_loop vendor_mist_recovery_ram_block }:file { open write };
+  allow recovery sysfs_zram:dir { getattr open read search };
+  allow recovery sysfs_zram_uevent:file { open write };
+
+  # Vendor init reads /bin on the recovery ramdisk during startup.
+  allow vendor_init rootfs:dir read;
+
+  # Recovery reads previous boot messages and mounts /cache for its logs.
+  r_dir_file(recovery, pstorefs)
+  allow recovery cache_file:dir mounton;
+
+  # Recovery recreates the snapshot lock directory after formatting metadata.
+  allow recovery metadata_file:dir { search write add_name };
+  allow recovery ota_metadata_file:dir create_dir_perms;
+  type_transition recovery metadata_file:dir ota_metadata_file "ota";
+')

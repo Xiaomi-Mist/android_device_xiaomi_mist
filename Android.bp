@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: Apache-2.0
+
+cc_library_static {
+    name: "librecovery_ui_mist",
+    defaults: ["recovery_defaults"],
+    recovery_available: true,
+    srcs: ["recovery/mist_device.cpp"],
+    header_libs: ["libcutils_headers"],
+    shared_libs: ["libbase", "librecovery_ui"],
+    visibility: ["//bootable/recovery:__pkg__"],
+}
+
+sh_binary {
+    name: "mist-load-modules",
+    src: "rootdir/mist-load-modules.sh",
+    vendor: true,
+}
+
+install_symlink {
+    name: "firmware_wlanmdsp.otaupdate_symlink",
+    vendor: true,
+    installed_location: "firmware/wlanmdsp.otaupdate",
+    symlink_target: "/data/vendor/firmware/wlanmdsp.mbn",
+}

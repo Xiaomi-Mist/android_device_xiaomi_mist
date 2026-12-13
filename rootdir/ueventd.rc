@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
+
+/dev/tms_nfc                 0660   nfc           nfc
+/dev/xiaomi-fp               0660   system        system
