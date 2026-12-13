@@ -14,10 +14,22 @@ def odm_xml_parser(library, partition):
     return f"{library}_odm" if partition == "odm" else library
 
 
+def mist_sensor_library(library, partition):
+    return f"{library}_mist" if partition in {"odm", "vendor"} else library
+
+
 module = ExtractUtilsModule(
     "mist",
     "xiaomi",
-    lib_fixups={**lib_fixups, "libmiXmlParser": odm_xml_parser},
+    lib_fixups={
+        **lib_fixups,
+        "libmiXmlParser": odm_xml_parser,
+        ("android.frameworks.sensorservice-V1-ndk", "libsensorndkbridge"): mist_sensor_library,
+    },
+    namespace_imports=[
+        "hardware/qcom-caf/wlan",
+        "vendor/qcom/opensource/dataservices",
+    ],
 )
 
 if __name__ == "__main__":

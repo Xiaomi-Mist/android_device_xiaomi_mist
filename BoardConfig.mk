@@ -17,6 +17,10 @@ BOARD_USES_QCOM_HARDWARE := true
 BOARD_SHIPPING_API_LEVEL := 202404
 VENDOR_SECURITY_PATCH := 2026-05-05
 TARGET_PROVIDES_AUDIO_HAL := true
+# Use the mist Qualcomm prebuilts and the matching stock VINTF fragments.
+# Qualcomm consumers resolve libdisplayconfig.qti through this namespace.
+QCOM_SOONG_NAMESPACE := vendor/xiaomi/mist
+USE_DEVICE_SPECIFIC_DATA_IPA_CFG_MGR := true
 BOARD_WLAN_DEVICE := qcwcn
 BOARD_HOSTAPD_DRIVER := NL80211
 BOARD_HOSTAPD_PRIVATE_LIB := lib_driver_cmd_qcwcn
