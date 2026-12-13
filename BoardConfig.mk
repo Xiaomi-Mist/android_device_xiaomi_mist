@@ -59,6 +59,7 @@ TARGET_KERNEL_VERSION := 6.6
 # The kernel/mist checkout contains prebuilts, so leave the source selector empty.
 TARGET_KERNEL_SOURCE :=
 TARGET_PREBUILT_KERNEL := $(MIST_KERNEL_PREBUILTS)/Image
+$(call soong_config_set_bool,mist_kernel,use_prebuilt_headers,true)
 
 MIST_VENDOR_RAMDISK_MODULES := $(MIST_KERNEL_PREBUILTS)/modules/vendor_boot
 MIST_VENDOR_MODULES := $(MIST_KERNEL_PREBUILTS)/modules/vendor_dlkm
