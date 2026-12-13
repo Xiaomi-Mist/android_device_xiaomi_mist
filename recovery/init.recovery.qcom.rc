@@ -16,7 +16,7 @@ on fs
     wait /dev/block/platform/soc/${ro.boot.bootdevice} 2
     symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
     wait /dev/block/bootdevice/by-name/modem${ro.boot.slot_suffix} 2
-    mkdir /firmware 0755 root root
+    # fs_mgr replaces the root firmware symlink with the mount point.
     mount_all /vendor/etc/charger_fstab.qti --early
     wait /firmware/image/adsp.mdt 2
     wait /sys/kernel/boot_adsp/boot 2
