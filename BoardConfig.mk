@@ -144,13 +144,20 @@ $(call soong_config_set_bool,QTI_GPT_UTILS,USE_BSG_FRAMEWORK,true)
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 include device/qcom/sepolicy_vndr/SEPolicy.mk
 
-# Merge the stock fragments for the stock IR, sensor and Wi-Fi HALs.
+# Merge stock HAL fragments whose filenames are also used by platform modules.
 MIST_VENDOR_MANIFESTS := vendor/xiaomi/mist/proprietary/vendor/etc/vintf/manifest
 DEVICE_MANIFEST_FILE := \
     $(DEVICE_PATH)/vintf/manifest.xml \
     $(MIST_VENDOR_MANIFESTS)/android.hardware.ir-service.example.xml \
     $(MIST_VENDOR_MANIFESTS)/android.hardware.sensors-multihal.xml \
-    $(MIST_VENDOR_MANIFESTS)/android.hardware.wifi-service.xml
+    $(MIST_VENDOR_MANIFESTS)/android.hardware.thermal-service.qti.xml \
+    $(MIST_VENDOR_MANIFESTS)/android.hardware.usb-service.qti.xml \
+    $(MIST_VENDOR_MANIFESTS)/android.hardware.usb.gadget-service.qti.xml \
+    $(MIST_VENDOR_MANIFESTS)/android.hardware.wifi-service.xml \
+    $(MIST_VENDOR_MANIFESTS)/bluetooth_audio.xml \
+    $(MIST_VENDOR_MANIFESTS)/memtrack_qti.xml \
+    $(MIST_VENDOR_MANIFESTS)/power.xml \
+    $(MIST_VENDOR_MANIFESTS)/vendor.qti.hardware.vibrator.service.xml
 ODM_MANIFEST_FILES := vendor/xiaomi/mist/proprietary/odm/etc/vintf/manifest_hcesim_dsds.xml
 TARGET_FS_CONFIG_GEN := $(DEVICE_PATH)/config.fs
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop

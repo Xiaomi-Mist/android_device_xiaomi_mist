@@ -691,12 +691,12 @@ vendor/etc/vintf/manifest/android.hardware.ir-service.example.xml;EXTRACT_ONLY
 vendor/etc/vintf/manifest/android.hardware.radio.config.xml
 vendor/etc/vintf/manifest/android.hardware.security.keymint-service-qti.xml
 vendor/etc/vintf/manifest/android.hardware.sensors-multihal.xml;EXTRACT_ONLY
-vendor/etc/vintf/manifest/android.hardware.thermal-service.qti.xml
-vendor/etc/vintf/manifest/android.hardware.usb-service.qti.xml
-vendor/etc/vintf/manifest/android.hardware.usb.gadget-service.qti.xml
+vendor/etc/vintf/manifest/android.hardware.thermal-service.qti.xml;EXTRACT_ONLY
+vendor/etc/vintf/manifest/android.hardware.usb-service.qti.xml;EXTRACT_ONLY
+vendor/etc/vintf/manifest/android.hardware.usb.gadget-service.qti.xml;EXTRACT_ONLY
 vendor/etc/vintf/manifest/android.hardware.wifi-service.xml;EXTRACT_ONLY
 vendor/etc/vintf/manifest/audioeffectservice_qti.xml
-vendor/etc/vintf/manifest/bluetooth_audio.xml
+vendor/etc/vintf/manifest/bluetooth_audio.xml;EXTRACT_ONLY
 vendor/etc/vintf/manifest/bluetooth_hci.xml
 vendor/etc/vintf/manifest/bluetooth_sar.xml
 vendor/etc/vintf/manifest/c2_manifest_vendor.xml
@@ -708,8 +708,8 @@ vendor/etc/vintf/manifest/manifest_audio_qti_services.xml
 vendor/etc/vintf/manifest/manifest_audiocorehal_default.xml
 vendor/etc/vintf/manifest/manifest_btaudiocoreservices_qti.xml
 vendor/etc/vintf/manifest/mapper.qti.xml
-vendor/etc/vintf/manifest/memtrack_qti.xml
-vendor/etc/vintf/manifest/power.xml
+vendor/etc/vintf/manifest/memtrack_qti.xml;EXTRACT_ONLY
+vendor/etc/vintf/manifest/power.xml;EXTRACT_ONLY
 vendor/etc/vintf/manifest/soundtrigger.qti.xml
 vendor/etc/vintf/manifest/vendor-qti-hardware-sensorscalibrate.xml
 vendor/etc/vintf/manifest/vendor.qti.camera.postproc-impl.xml
@@ -721,7 +721,7 @@ vendor/etc/vintf/manifest/vendor.qti.hardware.perf2.xml
 vendor/etc/vintf/manifest/vendor.qti.hardware.qseecom@1.0-service.xml
 vendor/etc/vintf/manifest/vendor.qti.hardware.qteeconnector@1.0-service.xml
 vendor/etc/vintf/manifest/vendor.qti.hardware.radio.qtiradioconfig.xml
-vendor/etc/vintf/manifest/vendor.qti.hardware.vibrator.service.xml
+vendor/etc/vintf/manifest/vendor.qti.hardware.vibrator.service.xml;EXTRACT_ONLY
 vendor/etc/vintf/manifest/vendor.qti.ims.factoryaidlservice.xml
 vendor/etc/vintf/manifest/vendor.qti.ims.imscmaidlservice.xml
 vendor/etc/vintf/manifest/vendor.qti.ims.uceaidlservice.xml
