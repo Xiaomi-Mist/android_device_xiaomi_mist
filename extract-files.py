@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 
+import re
 import sys
 from pathlib import Path
 
@@ -15,10 +16,6 @@ def odm_xml_parser(library, partition):
     return f"{library}_odm" if partition == "odm" else library
 
 
-def mist_vendor_library(library, partition):
-    return f"{library}_mist" if partition in {"odm", "vendor"} else library
-
-
 def private_library_dependencies(*libraries):
     fixup = blob_fixup()
     for library in libraries:
@@ -26,11 +23,62 @@ def private_library_dependencies(*libraries):
     return fixup
 
 
-# Soong also installs the platform versions of these shared libraries. Give the
-# stock copies private SONAMEs and retarget their stock ELF consumers.
+# Keep the stock and platform versions at separate vendor install paths.
+# Retarget ELF dependencies, init service paths, and dynamically loaded effects.
 blob_fixups = {
+    (
+        "vendor/lib64/libmifpext_fod.so",
+        "vendor/lib64/libsensorndkbridge_mist.so",
+    ): private_library_dependencies("android.frameworks.sensorservice-V1-ndk"),
+    "odm/bin/hw/vendor.xiaomi.sensor.citsensorservice.aidl": private_library_dependencies(
+        "android.frameworks.sensorservice-V1-ndk",
+        "android.hardware.graphics.allocator-V2-ndk",
+        "libui",
+        "vendor.qti.hardware.display.config-V1-ndk",
+    ),
+    "vendor/lib64/hw/libaudiocorehal.qti.so": private_library_dependencies(
+        "android.hardware.audio.core.sounddose-V1-ndk",
+        "libaudioserviceexampleimpl",
+    ),
+    "vendor/lib64/libaudioserviceexampleimpl_mist.so": private_library_dependencies(
+        "android.hardware.bluetooth.audio-impl",
+        "libaudio_aidl_conversion_common_ndk",
+        "libbluetooth_audio_session_aidl",
+    ),
+    "vendor/lib64/vendor.qti.hardware.camera.postproc@1.0-service-impl.so": private_library_dependencies(
+        "android.hardware.camera.common-V2-ndk",
+        "android.hardware.camera.device-V1-ndk",
+        "android.hardware.graphics.allocator-V2-ndk",
+        "libgralloctypes",
+        "libui",
+    ),
+    "vendor/lib64/android.hardware.camera.provider-V1-ndk_mist.so": private_library_dependencies(
+        "android.hardware.camera.device-V1-ndk",
+    ),
+    (
+        "vendor/bin/hw/vendor.qti.camera.provider-service_64",
+        "vendor/lib64/camx.device-impl.so",
+        "vendor/lib64/camx.provider-impl.so",
+    ): private_library_dependencies(
+        "android.hardware.camera.device-V1-ndk",
+        "android.hardware.camera.provider-V1-ndk",
+        "libgralloctypes",
+        "libui",
+    ),
+    "vendor/lib64/hw/libqtigatekeeper.so": private_library_dependencies(
+        "android.hardware.gatekeeper-V1-ndk",
+    ),
     "vendor/lib64/hw/vulkan.adreno.so": private_library_dependencies(
-        "android.hardware.graphics.allocator-V2-ndk"
+        "android.hardware.graphics.allocator-V2-ndk",
+    ),
+    "vendor/bin/hw/vendor.qti.hardware.display.composer-service": private_library_dependencies(
+        "android.hardware.graphics.allocator-V2-ndk",
+        "android.hardware.graphics.composer3-V3-ndk",
+        "libgralloctypes",
+        "libui",
+        "vendor.qti.hardware.display.composer3-V1-ndk",
+        "vendor.qti.hardware.display.config-V7-ndk",
+        "vendor.qti.hardware.display.demura-V1-ndk",
     ),
     (
         "vendor/bin/hw/vendor.qti.hardware.display.allocator-service",
@@ -38,48 +86,125 @@ blob_fixups = {
         "vendor/lib64/hw/android.hardware.graphics.mapper@4.0-impl-qti-display.so",
         "vendor/lib64/hw/com.qti.chi.override.so",
         "vendor/lib64/hw/mapper.qti.so",
-        "vendor/lib64/libcamximageformatutils.so",
         "vendor/lib64/libgrallocutils.so",
         "vendor/lib64/libmapperutils.so",
         "vendor/lib64/libui_mist.so",
-    ): private_library_dependencies("android.hardware.graphics.allocator-V2-ndk", "libgralloctypes"),
-    (
-        "vendor/bin/hw/vendor.qti.hardware.display.composer-service",
-        "vendor/lib64/camera/components/com.qti.node.dewarp.so",
-        "vendor/lib64/vendor.qti.hardware.camera.postproc@1.0-service-impl.so",
-    ): private_library_dependencies("android.hardware.graphics.allocator-V2-ndk", "libgralloctypes", "libui"),
-    "odm/bin/hw/vendor.xiaomi.sensor.citsensorservice.aidl": private_library_dependencies(
-        "android.hardware.graphics.allocator-V2-ndk", "libui"
+    ): private_library_dependencies(
+        "android.hardware.graphics.allocator-V2-ndk",
+        "libgralloctypes",
+    ),
+    "vendor/lib64/camera/components/com.qti.node.dewarp.so": private_library_dependencies(
+        "android.hardware.graphics.allocator-V2-ndk",
+        "libgralloctypes",
+        "libui",
+    ),
+    "vendor/lib64/libcamximageformatutils.so": private_library_dependencies(
+        "android.hardware.graphics.allocator-V2-ndk",
+        "libgralloctypes",
+        "vendor.qti.hardware.display.config-V2-ndk",
+    ),
+    "vendor/lib64/vendor.qti.hardware.display.composer3-V1-ndk_mist.so": private_library_dependencies(
+        "android.hardware.graphics.composer3-V3-ndk",
     ),
     (
-        "vendor/lib64/android.hardware.audio.core.sounddose-V1-ndk.so",
+        "vendor/lib64/android.hardware.audio.core.sounddose-V1-ndk_mist.so",
         "vendor/lib64/hw/libsoundtriggerhal.qti.so",
     ): private_library_dependencies("android.media.audio.common.types-V2-ndk"),
-    "vendor/lib64/hw/android.hardware.bluetooth.audio@2.0-impl.so": private_library_dependencies(
-        "libbluetooth_audio_session"
+    "vendor/lib64/soundfx/libbundleaidl_mist.so": private_library_dependencies(
+        "libaudio_aidl_conversion_common_ndk",
     ),
     (
-        "vendor/lib64/android.hardware.bluetooth.audio-impl.so",
-        "vendor/lib64/libaudioserviceexampleimpl.so",
+        "vendor/lib64/hw/android.hardware.bluetooth.audio_sw.so",
+        "vendor/lib64/hw/libaudiocorehal.default.so",
+    ): private_library_dependencies("libaudioserviceexampleimpl"),
+    "vendor/lib64/hw/android.hardware.bluetooth.audio@2.0-impl_mist.so": private_library_dependencies(
+        "libbluetooth_audio_session",
+    ),
+    (
+        "vendor/lib64/android.hardware.bluetooth.audio-impl_mist.so",
         "vendor/lib64/libbluetooth_audio_session_mist.so",
     ): private_library_dependencies("libbluetooth_audio_session_aidl"),
+    "vendor/lib64/libmiface.so": private_library_dependencies(
+        "libcamera2ndk_vendor",
+        "libui",
+    ),
     (
         "vendor/lib64/libgralloc.qti.so",
         "vendor/lib64/libgralloccore.so",
         "vendor/lib64/libqdMetaData.so",
     ): private_library_dependencies("libgralloctypes"),
+    "vendor/lib64/libgui_mist.so": private_library_dependencies(
+        "libgralloctypes",
+        "libui",
+    ),
     (
-        "vendor/bin/hw/vendor.qti.camera.provider-service_64",
-        "vendor/lib64/camx.device-impl.so",
-        "vendor/lib64/camx.provider-impl.so",
-        "vendor/lib64/libgui.so",
-    ): private_library_dependencies("libgralloctypes", "libui"),
+        "vendor/bin/displayfeature",
+        "vendor/lib64/libdisplayfeature.so",
+        "vendor/lib64/libdisplayfeatureservice.so",
+    ): private_library_dependencies("libgui"),
+    "vendor/lib64/hw/displayfeature.default.so": private_library_dependencies(
+        "libgui",
+        "vendor.qti.hardware.display.color-V1-ndk",
+        "vendor.qti.hardware.display.postproc-V1-ndk",
+    ),
+    "vendor/bin/slim_daemon": private_library_dependencies(
+        "libsensorndkbridge",
+    ),
     (
         "vendor/lib64/camera/components/com.qti.node.arcskinbeautifier.so",
         "vendor/lib64/camera/components/com.qti.node.mirror.so",
         "vendor/lib64/libgpu_tonemapper.so",
-        "vendor/lib64/libmiface.so",
     ): private_library_dependencies("libui"),
+    "vendor/bin/ppd": private_library_dependencies(
+        "vendor.qti.hardware.display.color-V1-ndk",
+    ),
+    "vendor/bin/hw/vendor.qti.hardware.display.color-service": private_library_dependencies(
+        "vendor.qti.hardware.display.color-V1-ndk",
+        "vendor.qti.hardware.display.postproc-V1-ndk",
+    ),
+    "vendor/lib64/libqti-perfd.so": private_library_dependencies(
+        "vendor.qti.hardware.display.config-V5-ndk",
+    ),
+    (
+        "vendor/bin/hw/vendor.qti.hardware.display.demura-service",
+        "vendor/lib64/libfilefinder.so",
+    ): private_library_dependencies("vendor.qti.hardware.display.demura-V1-ndk"),
+    "vendor/etc/init/android.hardware.sensors-service-multihal.rc": blob_fixup().regex_replace(
+        re.escape("/vendor/bin/hw/android.hardware.sensors-service.multihal") + r"(?=\s|$)",
+        "/vendor/bin/hw/android.hardware.sensors-service.multihal_mist",
+    ),
+    "vendor/etc/init/android.hardware.thermal-service.qti.rc": blob_fixup().regex_replace(
+        re.escape("/vendor/bin/hw/android.hardware.thermal-service.qti") + r"(?=\s|$)",
+        "/vendor/bin/hw/android.hardware.thermal-service.qti_mist",
+    ),
+    "vendor/etc/init/android.hardware.usb-service.qti.rc": blob_fixup().regex_replace(
+        re.escape("/vendor/bin/hw/android.hardware.usb-service.qti") + r"(?=\s|$)",
+        "/vendor/bin/hw/android.hardware.usb-service.qti_mist",
+    ),
+    "vendor/etc/init/android.hardware.wifi-service.rc": blob_fixup().regex_replace(
+        re.escape("/vendor/bin/hw/android.hardware.wifi-service") + r"(?=\s|$)",
+        "/vendor/bin/hw/android.hardware.wifi-service_mist",
+    ),
+    (
+        "vendor/etc/audio/sku_parrot/audio_effects_config.xml",
+        "vendor/etc/audio/sku_parrot/audio_effects_config_stub.xml",
+        "vendor/etc/audio/sku_parrotlite/audio_effects_config.xml",
+        "vendor/etc/audio/sku_parrotlite/audio_effects_config_stub.xml",
+        "vendor/etc/audio/sku_ravelin/audio_effects_config.xml",
+        "vendor/etc/audio/sku_ravelin/audio_effects_config_stub.xml",
+    ): blob_fixup().regex_replace(
+        r'path="('
+        + "|".join((
+            "libbundleaidl",
+            "libdownmixaidl",
+            "libdynamicsprocessingaidl",
+            "libloudnessenhanceraidl",
+            "libreverbaidl",
+            "libvisualizeraidl",
+        ))
+        + r')\.so"',
+        r'path="\1_mist.so"',
+    ),
 }
 
 
@@ -87,34 +212,7 @@ module = ExtractUtilsModule(
     "mist",
     "xiaomi",
     blob_fixups=blob_fixups,
-    lib_fixups={
-        **lib_fixups,
-        "libmiXmlParser": odm_xml_parser,
-        (
-            "android.frameworks.sensorservice-V1-ndk",
-            "android.hardware.audio.core.sounddose-V1-ndk",
-            "android.hardware.bluetooth.audio-impl",
-            "android.hardware.bluetooth.audio@2.0-impl",
-            "android.hardware.camera.common-V2-ndk",
-            "android.hardware.camera.device-V1-ndk",
-            "android.hardware.camera.provider-V1-ndk",
-            "android.hardware.gatekeeper-V1-ndk",
-            "android.hardware.graphics.composer3-V3-ndk",
-            "libaudio_aidl_conversion_common_ndk",
-            "libaudioserviceexampleimpl",
-            "libcamera2ndk_vendor",
-            "libgui",
-            "libsensorndkbridge",
-            "vendor.qti.hardware.display.color-V1-ndk",
-            "vendor.qti.hardware.display.composer3-V1-ndk",
-            "vendor.qti.hardware.display.config-V1-ndk",
-            "vendor.qti.hardware.display.config-V2-ndk",
-            "vendor.qti.hardware.display.config-V5-ndk",
-            "vendor.qti.hardware.display.config-V7-ndk",
-            "vendor.qti.hardware.display.demura-V1-ndk",
-            "vendor.qti.hardware.display.postproc-V1-ndk",
-        ): mist_vendor_library,
-    },
+    lib_fixups={**lib_fixups, "libmiXmlParser": odm_xml_parser},
     namespace_imports=[
         "hardware/qcom-caf/wlan",
         "vendor/qcom/opensource/dataservices",
