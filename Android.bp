@@ -6,7 +6,10 @@ cc_library_static {
     recovery_available: true,
     srcs: ["recovery/mist_device.cpp"],
     header_libs: ["libcutils_headers"],
-    shared_libs: ["libbase", "librecovery_ui"],
+    shared_libs: [
+        "libbase",
+        "librecovery_ui",
+    ],
     visibility: ["//bootable/recovery:__pkg__"],
 }
 
