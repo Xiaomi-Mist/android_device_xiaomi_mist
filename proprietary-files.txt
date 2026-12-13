@@ -93,9 +93,9 @@ vendor/lib64/android.hardware.camera.common-V2-ndk.so;MODULE_SUFFIX=_mist
 vendor/lib64/android.hardware.camera.device-V1-ndk.so;MODULE_SUFFIX=_mist
 vendor/lib64/android.hardware.camera.provider-V1-ndk.so;MODULE_SUFFIX=_mist
 vendor/lib64/android.hardware.gatekeeper-V1-ndk.so;MODULE_SUFFIX=_mist
-vendor/lib64/android.hardware.graphics.allocator-V2-ndk.so;MODULE_SUFFIX=_mist
+vendor/lib64/android.hardware.graphics.allocator-V2-ndk.so:vendor/lib64/android.hardware.graphics.allocator-V2-ndk_mist.so;FIX_SONAME
 vendor/lib64/android.hardware.graphics.composer3-V3-ndk.so;MODULE_SUFFIX=_mist
-vendor/lib64/android.media.audio.common.types-V2-ndk.so;MODULE_SUFFIX=_mist
+vendor/lib64/android.media.audio.common.types-V2-ndk.so:vendor/lib64/android.media.audio.common.types-V2-ndk_mist.so;FIX_SONAME
 vendor/lib64/camera/com.qti.ois.bu63169gwz.so
 vendor/lib64/camera/com.qti.sensor.p19_aac_gc08a8_front_i.so
 vendor/lib64/camera/com.qti.sensor.p19_aac_ov50d40_main_ii.so
@@ -307,8 +307,8 @@ vendor/lib64/libaudiocloudctrl.so
 vendor/lib64/libaudioplatformconverter.qti.so
 vendor/lib64/libaudioserviceexampleimpl.so;MODULE_SUFFIX=_mist
 vendor/lib64/libbitmlenginev2.so
-vendor/lib64/libbluetooth_audio_session.so;MODULE_SUFFIX=_mist
-vendor/lib64/libbluetooth_audio_session_aidl.so;MODULE_SUFFIX=_mist
+vendor/lib64/libbluetooth_audio_session.so:vendor/lib64/libbluetooth_audio_session_mist.so;FIX_SONAME
+vendor/lib64/libbluetooth_audio_session_aidl.so:vendor/lib64/libbluetooth_audio_session_aidl_mist.so;FIX_SONAME
 vendor/lib64/libbluetooth_audio_session_aidl_qti.so
 vendor/lib64/libbluetooth_audio_session_qti.so
 vendor/lib64/libbluetooth_audio_session_qti_2_1.so
@@ -326,7 +326,6 @@ vendor/lib64/libcamxstatscore.so
 vendor/lib64/libcamxswispiqmodule.so
 vendor/lib64/libcdsprpc.so
 vendor/lib64/libchilog.so
-vendor/lib64/libclang_rt.ubsan_standalone-aarch64-android.so
 vendor/lib64/libcneapiclient.so
 vendor/lib64/libcodec2_hidl_plugin.so
 vendor/lib64/libcolortempmode.so
@@ -356,7 +355,7 @@ vendor/lib64/libgps.utils.so
 vendor/lib64/libgpu_tonemapper.so
 vendor/lib64/libgralloc.qti.so
 vendor/lib64/libgralloccore.so
-vendor/lib64/libgralloctypes.so;MODULE_SUFFIX=_mist
+vendor/lib64/libgralloctypes.so:vendor/lib64/libgralloctypes_mist.so;FIX_SONAME
 vendor/lib64/libgrallocutils.so
 vendor/lib64/libgui.so;MODULE_SUFFIX=_mist
 vendor/lib64/libgsl.so
@@ -429,8 +428,6 @@ vendor/lib64/libperfconfig.so
 vendor/lib64/libperfioctl.so
 vendor/lib64/libperipheral_client.so
 vendor/lib64/libpichdralgo.so
-vendor/lib64/libprotobuf-cpp-full-21.12.so
-vendor/lib64/libprotobuf-cpp-lite-21.12.so
 vendor/lib64/libq-perflog.so
 vendor/lib64/libqcbor.so
 vendor/lib64/libqcc_file_agent.so
@@ -500,7 +497,7 @@ vendor/lib64/libtinyxml2_1.so
 vendor/lib64/libtms_log_record.so
 vendor/lib64/libtms_seimpl_tee.so
 vendor/lib64/libtruetone.so
-vendor/lib64/libui.so;MODULE_SUFFIX=_mist
+vendor/lib64/libui.so:vendor/lib64/libui_mist.so;FIX_SONAME
 vendor/lib64/libvideomode.so
 vendor/lib64/libvmmem.so
 vendor/lib64/libwifi-hal.so
