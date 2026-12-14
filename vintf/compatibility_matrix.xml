@@ -43,6 +43,14 @@
         </interface>
     </hal>
     <hal format="aidl" optional="true">
+        <name>vendor.qti.gnss</name>
+        <version>7</version>
+        <interface>
+            <name>ILocAidlGnss</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="aidl" optional="true">
         <name>vendor.qti.hardware.ListenSoundModelAidl</name>
         <version>1</version>
         <interface>
@@ -134,6 +142,14 @@
         </interface>
     </hal>
     <hal format="aidl" optional="true">
+        <name>vendor.qti.hardware.fm</name>
+        <version>1</version>
+        <interface>
+            <name>IFmHci</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="aidl" optional="true">
         <name>vendor.qti.hardware.pal</name>
         <version>1</version>
         <interface>
@@ -176,6 +192,14 @@
             <name>IQcRilAudio</name>
             <instance>slot1</instance>
             <instance>slot2</instance>
+        </interface>
+    </hal>
+    <hal format="aidl" optional="true">
+        <name>vendor.qti.hardware.radio.atfwd</name>
+        <version>1</version>
+        <interface>
+            <name>IAtFwd</name>
+            <instance>AtFwdAidl</instance>
         </interface>
     </hal>
     <hal format="aidl" optional="true">
