@@ -1,5 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0
 
+# Select the Xiaomi audio policy engine configuration in /odm/etc.
+ro.vendor.audio.policy.engine.odm=true
+
+# CNSS loads this vendor client for Wi-Fi performance requests.
+ro.vendor.extension_library=libqti-perfd-client.so
+
 # Adreno's EGL and Vulkan libraries have vendor-specific names.
 ro.hardware.egl=adreno
 ro.hardware.vulkan=adreno

@@ -22,6 +22,7 @@ on late-fs
     mount_all --late
 
 on post-fs-data
+    mkdir /mnt/vendor/persist/time 0770 system system
     restorecon_recursive /mnt/vendor/persist/goodix
     restorecon_recursive /data/vendor/fpdata
     mkdir /data/vendor/audio 0770 audio audio
@@ -60,6 +61,8 @@ on post-fs-data
     chmod 2770 /dev/socket/wifihal
 
 on early-boot
+    chown system system /sys/class/backlight/panel0-backlight/brightness
+    chown system system /sys/class/backlight/panel0-backlight/max_brightness
     write /sys/kernel/icnss/wlan_en_delay 1000
     write /sys/kernel/icnss/wpss_boot 1
 

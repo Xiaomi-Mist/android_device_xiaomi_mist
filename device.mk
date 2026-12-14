@@ -62,6 +62,9 @@ PRODUCT_PACKAGES += \
     wpa_supplicant \
     wpa_supplicant.conf
 
+# Select the Ravelin audio policy when bootconfig supplies no vendor SKU.
+PRODUCT_VENDOR_PROPERTIES += ro.boot.product.vendor.sku?=ravelin
+
 PRODUCT_SYSTEM_PROPERTIES += \
     ro.fastbootd.available=true \
     ro.opengles.version=196610

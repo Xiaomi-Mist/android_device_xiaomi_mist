@@ -129,6 +129,14 @@ hal_client_domain(vendor_mist_citsensor, hal_sensors)
 hal_client_domain(vendor_mist_citsensor, hal_graphics_allocator)
 hal_client_domain(vendor_mist_citsensor, hal_graphics_composer)
 get_prop(vendor_mist_citsensor, boot_status_prop)
+# CIT samples the active panel and reads factory light sensor calibration.
+allow vendor_mist_citsensor vendor_mist_display_device:chr_file { ioctl open read };
+allow vendor_mist_citsensor { mnt_vendor_file vendor_persist_sensors_file vendor_sysfs_graphics }:dir search;
+allow vendor_mist_citsensor { vendor_mist_panel_sysfs vendor_persist_sensors_file vendor_sysfs_graphics }:file { getattr open read };
+allow vendor_mist_citsensor self:capability sys_nice;
+vendor_internal_prop(vendor_mist_sensor_framebuffer_prop)
+set_prop(vendor_mist_citsensor, vendor_mist_sensor_framebuffer_prop)
+get_prop(hal_sensors_default, vendor_mist_sensor_framebuffer_prop)
 binder_call(hal_graphics_composer_default, vendor_mist_citsensor)
 allow vendor_mist_citsensor fwk_sensor_service:service_manager find;
 binder_call(vendor_mist_citsensor, system_server)
@@ -178,8 +186,9 @@ allow vendor_init vendor_mist_thermal_control_sysfs:file setattr;
 type vendor_mist_wlan_boot_sysfs, fs_type, sysfs_type;
 allow vendor_init vendor_mist_wlan_boot_sysfs:file { open write };
 
-# The thermal daemon traverses the labeled battery and graphics directories.
+# Thermal polling reads battery capacity, current and panel brightness.
 allow mi_thermald { vendor_sysfs_battery_supply vendor_sysfs_graphics }:dir search;
+allow mi_thermald { vendor_sysfs_battery_supply vendor_sysfs_graphics }:file { getattr open read };
 binder_use(hal_vibrator_default)
 
 vendor_internal_prop(vendor_mist_radio_cta_prop)

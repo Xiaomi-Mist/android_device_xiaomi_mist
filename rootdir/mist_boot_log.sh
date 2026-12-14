@@ -141,6 +141,7 @@ save_state() {
         read -r uptime unused </proc/uptime
         printf 'uptime=%s\n' "$uptime"
         for prop in ro.build.fingerprint ro.boot.slot_suffix \
+            ro.boot.product.vendor.sku ro.boottime.vendor.audio-hal-aidl ro.boottime.audioserver \
             logd.ready init.svc.logd ro.boottime.vendor.qseecomd ro.boottime.vendor.keymint-qti \
             init.svc.keystore2 init.svc.vold ro.boottime.init.mount.data \
             init.svc.surfaceflinger ro.boottime.vendor.qti.hardware.display.composer \
