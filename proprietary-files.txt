@@ -306,6 +306,7 @@ vendor/lib64/libaudio_aidl_conversion_common_ndk.so:vendor/lib64/libaudio_aidl_c
 vendor/lib64/libaudiocloudctrl.so
 vendor/lib64/libaudioplatformconverter.qti.so
 vendor/lib64/libaudioserviceexampleimpl.so:vendor/lib64/libaudioserviceexampleimpl_mist.so;FIX_SONAME
+vendor/lib64/libaudioutils.so:vendor/lib64/libaudioutils_mist.so;FIX_SONAME
 vendor/lib64/libbitmlenginev2.so
 vendor/lib64/libbluetooth_audio_session.so:vendor/lib64/libbluetooth_audio_session_mist.so;FIX_SONAME
 vendor/lib64/libbluetooth_audio_session_aidl.so:vendor/lib64/libbluetooth_audio_session_aidl_mist.so;FIX_SONAME
@@ -338,6 +339,7 @@ vendor/lib64/libdisplaydebug.so
 vendor/lib64/libdisplayfeature.so
 vendor/lib64/libdisplayfeatureservice.so
 vendor/lib64/libdither.so
+vendor/lib64/libdmabufheap.so:vendor/lib64/libdmabufheap_mist.so;FIX_SONAME
 vendor/lib64/libdrmfs.so
 vendor/lib64/libdrmutils.so
 vendor/lib64/libdsi_netctrl.so
@@ -543,7 +545,7 @@ vendor/lib64/soundfx/libeffectproxy.so
 vendor/lib64/soundfx/libhapticgenerator.so
 vendor/lib64/soundfx/libldnhncr.so
 vendor/lib64/soundfx/libloudnessenhanceraidl.so:vendor/lib64/soundfx/libloudnessenhanceraidl_mist.so;FIX_SONAME
-vendor/lib64/soundfx/libmisoundfx_aidl.so
+vendor/lib64/soundfx/libmisoundfx_aidl.so;FIX_SONAME
 vendor/lib64/soundfx/libqcompostprocbundle.so
 vendor/lib64/soundfx/libqcomvisualizer.so
 vendor/lib64/soundfx/libqcomvoiceprocessing.so

@@ -26,6 +26,21 @@ def private_library_dependencies(*libraries):
 # Keep the stock and platform versions at separate vendor install paths.
 # Retarget ELF dependencies, init service paths, and dynamically loaded effects.
 blob_fixups = {
+    "vendor/lib64/hw/anc.hal.so": private_library_dependencies("libdmabufheap"),
+    # The vendor LLNDK stub exports these names without LIBNATIVEWINDOW versions.
+    "vendor/lib64/libMiPhotoFilter.so": blob_fixup()
+    .clear_symbol_version("AHardwareBuffer_allocate")
+    .clear_symbol_version("AHardwareBuffer_describe")
+    .clear_symbol_version("AHardwareBuffer_isSupported")
+    .clear_symbol_version("AHardwareBuffer_lockPlanes")
+    .clear_symbol_version("AHardwareBuffer_release")
+    .clear_symbol_version("AHardwareBuffer_unlock"),
+    "vendor/lib64/libarcsoft_beautyshot.so": blob_fixup()
+    .clear_symbol_version("AHardwareBuffer_allocate")
+    .clear_symbol_version("AHardwareBuffer_describe")
+    .clear_symbol_version("AHardwareBuffer_lock")
+    .clear_symbol_version("AHardwareBuffer_release")
+    .clear_symbol_version("AHardwareBuffer_unlock"),
     (
         "vendor/lib64/libmifpext_fod.so",
         "vendor/lib64/libsensorndkbridge_mist.so",
@@ -43,6 +58,7 @@ blob_fixups = {
     "vendor/lib64/libaudioserviceexampleimpl_mist.so": private_library_dependencies(
         "android.hardware.bluetooth.audio-impl",
         "libaudio_aidl_conversion_common_ndk",
+        "libaudioutils",
         "libbluetooth_audio_session_aidl",
     ),
     "vendor/lib64/vendor.qti.hardware.camera.postproc@1.0-service-impl.so": private_library_dependencies(
