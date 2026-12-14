@@ -185,6 +185,19 @@ blob_fixups = {
         re.escape("/vendor/bin/hw/android.hardware.wifi-service") + r"(?=\s|$)",
         "/vendor/bin/hw/android.hardware.wifi-service_mist",
     ),
+    # Make the stock service UIDs explicit for Android's init verifier.
+    "vendor/etc/init/vendor.dpmd.rc": blob_fixup().regex_replace(
+        r"(?m)^(service vendor\.dpmd /vendor/bin/vendor\.dpmd\n    class late_start)$",
+        r"\1\n    user root",
+    ),
+    "odm/etc/init/vendor.xiaomi.hw.touchfeature-service.rc": blob_fixup().regex_replace(
+        r"(?m)^(service touch-kmsg-init-sh [^\n]+\n    class main)$",
+        r"\1\n    user root",
+    ),
+    "vendor/etc/init/vendor.xiaomi.hardware.displayfeature_aidl-service.rc": blob_fixup().regex_replace(
+        r"(?m)^(service svi_on [^\n]+\n    class main)$",
+        r"\1\n    user root",
+    ),
     # Both interfaces use the platform template plus their respective stock overlays.
     (
         "vendor/etc/wifi/p2p_supplicant_overlay.conf",
