@@ -11,6 +11,30 @@
         </interface>
     </hal>
     <hal format="aidl" optional="true">
+        <name>vendor.qti.data.dmapconsent</name>
+        <version>1</version>
+        <interface>
+            <name>IService</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="aidl" optional="true">
+        <name>vendor.qti.data.ntn</name>
+        <version>1</version>
+        <interface>
+            <name>IQmsSatelliteService</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="aidl" optional="true">
+        <name>vendor.qti.data.txpwrservice</name>
+        <version>7</version>
+        <interface>
+            <name>ITxPwrService</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="aidl" optional="true">
         <name>vendor.qti.diaghal</name>
         <version>1</version>
         <interface>
@@ -279,6 +303,14 @@
         <version>1</version>
         <interface>
             <name>IUceService</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="aidl" optional="true">
+        <name>vendor.qti.snapdragonServices</name>
+        <version>1</version>
+        <interface>
+            <name>ISnapdragonServices</name>
             <instance>default</instance>
         </interface>
     </hal>

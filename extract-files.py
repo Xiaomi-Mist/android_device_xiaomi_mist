@@ -248,6 +248,10 @@ blob_fixups = {
     chown system system /sys/class/leds/vibrator/state""",
     ),
     # Make the stock service UIDs explicit for Android's init verifier.
+    "vendor/etc/init/qms.rc": blob_fixup().regex_replace(
+        r"(?m)^(service vendor\.qms /vendor/bin/qms)$",
+        r"\1\n    user root",
+    ),
     "vendor/etc/init/vendor.dpmd.rc": blob_fixup().regex_replace(
         r"(?m)^(service vendor\.dpmd /vendor/bin/vendor\.dpmd\n    class late_start)$",
         r"\1\n    user root",
