@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <resources>
+    <bool name="config_showNavigationBar">true</bool>
+
     <!-- Optical sensor center and radius in the 1080 x 2396 native display mode. -->
     <integer-array name="config_udfps_sensor_props" translatable="false">
         <item>540</item>

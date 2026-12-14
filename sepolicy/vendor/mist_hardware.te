@@ -197,3 +197,18 @@ set_prop(rild, vendor_mist_radio_cta_prop)
 vendor_internal_prop(vendor_mist_cnss_address_prop)
 set_prop(vendor_wcnss_service, vendor_mist_cnss_address_prop)
 get_prop(rild, vendor_mist_cnss_address_prop)
+
+# Keep Bluetooth's controller address separate from the WLAN address.
+vendor_internal_prop(vendor_mist_bt_address_prop)
+set_prop(hal_bluetooth_default, vendor_mist_bt_address_prop)
+set_prop(vendor_wcnss_service, vendor_mist_bt_address_prop)
+get_prop(rild, vendor_mist_bt_address_prop)
+
+# CamX reads memory and battery state when configuring capture.
+allow hal_camera_default proc_meminfo:file r_file_perms;
+allow hal_camera_default vendor_sysfs_battery_supply:dir search;
+
+type vendor_mist_proc_proximity, fs_type, proc_type;
+type vendor_mist_proc_proximity_switch, fs_type, proc_type;
+allow vendor_sensors vendor_mist_proc_proximity:file r_file_perms;
+allow vendor_sensors vendor_mist_proc_proximity_switch:file rw_file_perms;

@@ -75,6 +75,14 @@ PRODUCT_SYSTEM_PROPERTIES += \
     ro.fastbootd.available=true \
     ro.opengles.version=196610
 
+# Match stock radio slot selection and the 5G-capable network default.
+PRODUCT_SYSTEM_EXT_PROPERTIES += ro.telephony.sim_slots.count=2
+PRODUCT_SYSTEM_PROPERTIES += ro.telephony.default_network=33,33 telephony.lteOnCdmaDevice=1
+
+# The stock HALs and the software codec APEX both register AIDL stores.
+PRODUCT_VENDOR_PROPERTIES += media.c2.hal.selection=aidl
+PRODUCT_SYSTEM_PROPERTIES += debug.stagefright.c2inputsurface=-1
+
 MIST_FEATURES := \
     android.hardware.biometrics.face \
     android.hardware.bluetooth \
@@ -97,6 +105,7 @@ MIST_FEATURES := \
     android.hardware.sensor.proximity \
     android.hardware.sensor.stepcounter \
     android.hardware.sensor.stepdetector \
+    android.hardware.telephony.gsm \
     android.hardware.telephony.ims \
     android.hardware.touchscreen.multitouch.jazzhand \
     android.hardware.usb.accessory \

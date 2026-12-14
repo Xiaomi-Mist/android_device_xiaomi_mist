@@ -38,3 +38,12 @@ genfscon sysfs /kernel/icnss/wpss_boot u:object_r:vendor_mist_wlan_boot_sysfs:s0
 
 # The WCD937x codec exposes the wired headset cable states here.
 genfscon sysfs /devices/platform/soc/soc:spf_core_platform/soc:spf_core_platform:lpass-cdc/wcd937x-codec/extcon u:object_r:vendor_sysfs_graphics:s0
+
+genfscon proc /tp_proximity_data u:object_r:vendor_mist_proc_proximity:s0
+genfscon proc /tp_proximity_switch u:object_r:vendor_mist_proc_proximity_switch:s0
+genfscon sysfs /class/qcom-battery/authentic u:object_r:vendor_mist_battery_auth_sysfs:s0
+genfscon sysfs /devices/platform/soc/soc:xiaomi_fingerprint/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/9c0000.qcom,qupv3_0_geni_se/984000.i2c/i2c-0/0-0028/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8350@0:pon_hlos@1300/c42d000.qcom,spmi:qcom,pmk8350@0:pon_hlos@1300:pwrkey-bark/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8350@0:pon_hlos@1300/c42d000.qcom,spmi:qcom,pmk8350@0:pon_hlos@1300:pwrkey-resin-bark/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a84000.spi/spi_master/spi0/spi0.0/wakeup u:object_r:sysfs_wakeup:s0

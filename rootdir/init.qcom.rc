@@ -22,6 +22,7 @@ on late-fs
     mount_all --late
 
 on post-fs-data
+    restorecon_recursive /data/vendor/face
     mkdir /mnt/vendor/persist/time 0770 system system
     restorecon_recursive /mnt/vendor/persist/goodix
     restorecon_recursive /data/vendor/fpdata
