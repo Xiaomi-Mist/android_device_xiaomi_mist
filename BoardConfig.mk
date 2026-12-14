@@ -145,6 +145,8 @@ $(call soong_config_set_bool,QTI_GPT_UTILS,USE_BSG_FRAMEWORK,true)
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 include device/qcom/sepolicy_vndr/SEPolicy.mk
 
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(DEVICE_PATH)/vintf/compatibility_matrix.xml
+
 # Merge stock HAL fragments whose filenames are also used by platform modules.
 MIST_VENDOR_MANIFESTS := vendor/xiaomi/mist/proprietary/vendor/etc/vintf/manifest
 DEVICE_MANIFEST_FILE := \
