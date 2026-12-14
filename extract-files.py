@@ -123,6 +123,7 @@ blob_fixups = {
         "vendor.qti.hardware.display.config-V2-ndk",
     ).add_needed("libcamxexternalformatutils.so"),
     "vendor/lib64/libqcodec2_utils.so": private_library_dependencies(
+        "android.hardware.graphics.allocator-V2-ndk",
         "vendor.qti.hardware.display.config-V5-ndk",
     ),
     "vendor/lib64/vendor.qti.hardware.display.composer3-V1-ndk_mist.so": private_library_dependencies(
