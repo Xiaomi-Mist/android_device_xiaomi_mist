@@ -113,7 +113,9 @@ service ssgqmigd /vendor/bin/ssgqmigd
     group radio gps system
     socket ssgqmig seqpacket 0660 radio inet
 
-on property:sys.shutdown.requested=*
+# Notify Adrastea before stopping CNSS, including during direct ADB reboots.
+on shutdown
+    write /sys/kernel/shutdown_wlan/shutdown 1
     stop cnss-daemon
     stop vendor.per_proxy
 

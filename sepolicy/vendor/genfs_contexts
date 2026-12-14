@@ -35,6 +35,7 @@ genfscon sysfs /class/qcom-battery/revchg_bcl u:object_r:vendor_mist_thermal_con
 
 genfscon sysfs /kernel/icnss/wlan_en_delay u:object_r:vendor_mist_wlan_boot_sysfs:s0
 genfscon sysfs /kernel/icnss/wpss_boot u:object_r:vendor_mist_wlan_boot_sysfs:s0
+genfscon sysfs /kernel/shutdown_wlan/shutdown u:object_r:vendor_mist_wlan_boot_sysfs:s0
 
 # The WCD937x codec exposes the wired headset cable states here.
 genfscon sysfs /devices/platform/soc/soc:spf_core_platform/soc:spf_core_platform:lpass-cdc/wcd937x-codec/extcon u:object_r:vendor_sysfs_graphics:s0
