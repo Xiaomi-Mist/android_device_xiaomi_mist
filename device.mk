@@ -40,7 +40,9 @@ PRODUCT_PACKAGES += \
     libcodec2_hidl_plugin \
     libwifi-hal-ctrl \
     mist-load-modules \
+    mist-modem-config \
     mist_mixer_paths_ravelin_qrd \
+    mist_wlan_adrastea_config \
     qti-telephony-hidl-wrapper \
     qti-telephony-utils \
     qti_telephony_hidl_wrapper.xml \
@@ -118,6 +120,8 @@ PRODUCT_COPY_FILES += $(foreach script,$(MIST_STOCK_INIT_SCRIPTS), \
 
 ifneq (,$(filter eng userdebug,$(TARGET_BUILD_VARIANT)))
 PRODUCT_COPY_FILES += \
+    $(foreach cfg,audio charger sensor, \
+        vendor/xiaomi/mist/proprietary/vendor/etc/$(cfg)_diag.cfg:$(TARGET_COPY_OUT_VENDOR)/etc/$(cfg)_diag.cfg) \
     $(LOCAL_PATH)/rootdir/init.mist-diag.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.mist-diag.rc
 endif
 

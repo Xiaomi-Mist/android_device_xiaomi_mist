@@ -30,6 +30,8 @@ vendor.usb.diag.func.name=ffs
 
 # The stock radio stack exposes two SIM slots on the global model.
 persist.radio.multisim.config=dsds
+persist.vendor.data.mutualex.mode=wifipreferred
+persist.vendor.dpm.vndr.feature=11
 
 # Parameters used by the stock optical fingerprint HAL and its panel.
 ro.hardware.fp.fod=true

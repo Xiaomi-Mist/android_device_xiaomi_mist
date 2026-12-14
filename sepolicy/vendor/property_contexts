@@ -18,3 +18,6 @@ vendor.camera.sensor.w.fuseID          u:object_r:vendor_mist_camera_hal_prop:s0
 
 odm.ril.radio.status.sim1    u:object_r:vendor_mist_radio_sim_status_prop:s0 exact bool
 odm.ril.radio.status.sim2    u:object_r:vendor_mist_radio_sim_status_prop:s0 exact bool
+
+vendor.sys.thermal.data.path    u:object_r:vendor_mist_thermal_data_prop:s0 exact string
+vendor.sys.thermal.bcl.boot_completed    u:object_r:vendor_mist_thermal_data_prop:s0 exact string

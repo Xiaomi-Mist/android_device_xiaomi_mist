@@ -272,6 +272,15 @@ blob_fixups = {
         re.escape("android.hardware.biometrics.fingerprint.IFingerprint/virtual"),
         "android.hardware.biometrics.fingerprint.IFingerprint/default",
     ),
+    # Stock creates this directory in the separate ipacm-diag service.
+    "vendor/etc/init/ipacm.rc": blob_fixup().regex_replace(
+        r"(?m)^on post-fs-data$",
+        "on post-fs-data\n    mkdir /data/vendor/ipa 0770 radio radio",
+    ),
+    "vendor/etc/init/init.mi_thermald.rc": blob_fixup().regex_replace(
+        r"chmod 0666 /sys/class/thermal/thermal_message/temp_state",
+        "chmod 0664 /sys/class/thermal/thermal_message/temp_state",
+    ),
     "vendor/etc/init/vendor.dpmd.rc": blob_fixup().regex_replace(
         r"(?m)^(service vendor\.dpmd /vendor/bin/vendor\.dpmd\n    class late_start)$",
         r"\1\n    user root",

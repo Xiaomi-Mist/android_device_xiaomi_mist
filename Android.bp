@@ -20,6 +20,12 @@ sh_binary {
 }
 
 sh_binary {
+    name: "mist-modem-config",
+    src: "rootdir/mist-modem-config.sh",
+    vendor: true,
+}
+
+sh_binary {
     name: "mist_boot_log",
     src: "rootdir/mist_boot_log.sh",
     init_rc: ["rootdir/init.mist_boot_log.rc"],
@@ -39,4 +45,11 @@ install_symlink {
     vendor: true,
     installed_location: "etc/mixer_paths_ravelin_qrd.xml",
     symlink_target: "audio/sku_ravelin/mixer_paths_ravelin_qrd.xml",
+}
+
+install_symlink {
+    name: "mist_wlan_adrastea_config",
+    vendor: true,
+    installed_location: "firmware/wlan/qca_cld/adrastea/WCNSS_qcom_cfg.ini",
+    symlink_target: "/vendor/etc/wifi/adrastea/WCNSS_qcom_cfg.ini",
 }
