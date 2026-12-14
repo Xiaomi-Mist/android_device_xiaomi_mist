@@ -12,6 +12,9 @@ on fs
 
 on post-fs
     exec u:r:vendor_modprobe:s0 -- /vendor/bin/mist-load-modules
+    # Start the DSPs after their modules and firmware mounts are available.
+    write /sys/kernel/boot_adsp/boot 1
+    write /sys/kernel/boot_cdsp/boot 1
 
 on late-fs
     mount_all --late
@@ -35,6 +38,3 @@ on post-fs-data
     mkdir /data/vendor/sensors 0770 system system
     mkdir /data/vendor/thermal 0771 root system
     mkdir /data/vendor/thermal/config 0771 root system
-
-on early-boot
-    write /sys/kernel/boot_adsp/boot 1

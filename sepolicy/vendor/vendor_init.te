@@ -1,3 +1,4 @@
 # SPDX-License-Identifier: Apache-2.0
 
-allow vendor_init vendor_sysfs_boot_adsp:file { getattr open write };
+allow vendor_init { vendor_sysfs_boot_adsp vendor_sysfs_boot_cdsp }:file { getattr open write };
+set_prop(vendor_init, vendor_mist_fingerprint_prop)
