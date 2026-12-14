@@ -3,6 +3,8 @@
 LOCAL_PATH := device/xiaomi/mist
 
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch_with_vendor_ramdisk.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/vabc_features.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
 $(call inherit-product, hardware/qcom-caf/common/common.mk)
 
 PRODUCT_SHIPPING_API_LEVEL := 36
