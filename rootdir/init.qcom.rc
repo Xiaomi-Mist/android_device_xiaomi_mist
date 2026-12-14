@@ -15,9 +15,8 @@ on fs
 on post-fs
     exec u:r:vendor_modprobe:s0 -- /vendor/bin/mist-load-modules
     start vendor.pd_mapper
-    # Start the DSPs after their modules and firmware mounts are available.
+    # Start the ADSP after its modules and firmware mounts are available.
     write /sys/kernel/boot_adsp/boot 1
-    write /sys/kernel/boot_cdsp/boot 1
 
 on late-fs
     mount_all --late

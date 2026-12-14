@@ -9,6 +9,9 @@ vendor.gralloc.enable_snapalloc=1
 vendor.gatekeeper.is_security_level_spu=0
 vendor.keymint.retry_timer=5
 
+# HyperOS disables the CDSP listener on Parrot SoC 568.
+vendor.fastrpc.disable.cdsprpcd.daemon=1
+
 # SoC 568 selects the Ravelin codec tables in init.qti.media.sh.
 vendor.media.target_variant=_ravelin
 ro.media.xml_variant.codecs=_ravelin
