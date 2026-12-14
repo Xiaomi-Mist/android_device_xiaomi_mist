@@ -3,6 +3,11 @@
 # Adreno's EGL and Vulkan libraries have vendor-specific names.
 ro.hardware.egl=adreno
 ro.hardware.vulkan=adreno
+vendor.gralloc.enable_snapalloc=1
+
+# HyperOS uses the TEE for Gatekeeper and retries KeyMint initialization.
+vendor.gatekeeper.is_security_level_spu=0
+vendor.keymint.retry_timer=5
 
 # The stock radio stack exposes two SIM slots on the global model.
 persist.radio.multisim.config=dsds

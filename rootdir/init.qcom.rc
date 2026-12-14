@@ -1,5 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
 
+on early-init
+    write /proc/sys/kernel/firmware_config/force_sysfs_fallback 1
+
 on init
     symlink /dev/block/platform/${ro.boot.boot_devices} /dev/block/bootdevice
     setprop sys.usb.controller ${ro.boot.usbcontroller:-a600000.dwc3}

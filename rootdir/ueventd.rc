@@ -1,4 +1,34 @@
 # SPDX-License-Identifier: Apache-2.0
 
+# Qualcomm firmware is stored in the mounted modem partition.
+firmware_directories /vendor/firmware_mnt/image/
+
+# The stock KeyMint service needs the secure-world nodes as system:drmrpc.
+/dev/qseecom                 0660   system        drmrpc
+/dev/qce                     0660   system        drmrpc
+/dev/smcinvoke               0660   system        drmrpc
+/dev/qsee_ipc_irq_spss       0660   system        drmrpc
+
+# The stock graphics stack uses KGSL, Qualcomm DMA heaps and the display rotator.
+subsystem mem_buf_vm
+    devname uevent_devpath
+    dirname /dev/mem_buf_vm
+
+/dev/kgsl-3d0                0666   system        system
+/dev/membuf                  0664   system        system
+/dev/mem_buf_vm/*            0444   system        system
+/dev/dma_heap/qcom,*         0444   system        system
+/dev/mdss_rotator            0664   system        system
+
+# FastRPC permissions used by the stock audio and DSP services.
+/dev/adsprpc-smd             0664   system        system
+/dev/fastrpc-adsp            0664   system        system
+/dev/fastrpc-cdsp            0664   system        system
+/dev/fastrpc-sdsp            0664   system        system
+/dev/adsprpc-smd-secure      0644   system        system
+/dev/fastrpc-adsp-secure     0644   system        system
+/dev/fastrpc-cdsp-secure     0644   system        system
+/dev/fastrpc-sdsp-secure     0644   system        system
+
 /dev/tms_nfc                 0660   nfc           nfc
 /dev/xiaomi-fp               0660   system        system
