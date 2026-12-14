@@ -12,6 +12,8 @@ userdebug_or_eng(`
   allow mist_boot_log metadata_file:dir search;
   allow mist_boot_log mist_boot_log_file:dir create_dir_perms;
   allow mist_boot_log mist_boot_log_file:file create_file_perms;
+  allow mist_boot_log mist_boot_log_file:fifo_file create_file_perms;
+  r_dir_file(mist_boot_log, sysfs_thermal)
   allow mist_boot_log { shell_exec toolbox_exec }:file rx_file_perms;
   allow mist_boot_log { proc_mounts proc_uptime }:file r_file_perms;
   allow mist_boot_log self:global_capability2_class_set syslog;

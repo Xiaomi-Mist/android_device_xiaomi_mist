@@ -35,6 +35,57 @@ on property:init.svc.vendor.keymint-qti=*
 on property:init.svc.vendor.qti.hardware.display.composer=*
     write /dev/kmsg "<6>mist-boot-log: composer ${init.svc.vendor.qti.hardware.display.composer}"
 
+on property:init.svc.vendor.imsdaemon=*
+    write /dev/kmsg "<6>mist-boot-log: vendor.imsdaemon ${init.svc.vendor.imsdaemon}"
+
+on property:init.svc.vendor.ims-dataservice-daemon=*
+    write /dev/kmsg "<6>mist-boot-log: vendor.ims-dataservice-daemon ${init.svc.vendor.ims-dataservice-daemon}"
+
+on property:init.svc.vendor.qcrild=*
+    write /dev/kmsg "<6>mist-boot-log: vendor.qcrild ${init.svc.vendor.qcrild}"
+
+on property:init.svc.vendor.qcrild2=*
+    write /dev/kmsg "<6>mist-boot-log: vendor.qcrild2 ${init.svc.vendor.qcrild2}"
+
+on property:init.svc.vendor.nicmd=*
+    write /dev/kmsg "<6>mist-boot-log: vendor.nicmd ${init.svc.vendor.nicmd}"
+
+on property:init.svc.vendor.ipacm=*
+    write /dev/kmsg "<6>mist-boot-log: vendor.ipacm ${init.svc.vendor.ipacm}"
+
+on property:init.svc.vendor.dpmd=*
+    write /dev/kmsg "<6>mist-boot-log: vendor.dpmd ${init.svc.vendor.dpmd}"
+
+on property:init.svc.vendor.wifi_hal_legacy=*
+    write /dev/kmsg "<6>mist-boot-log: vendor.wifi_hal_legacy ${init.svc.vendor.wifi_hal_legacy}"
+
+on property:init.svc.wpa_supplicant=*
+    write /dev/kmsg "<6>mist-boot-log: wpa_supplicant ${init.svc.wpa_supplicant}"
+
+on property:init.svc.cnss-daemon=*
+    write /dev/kmsg "<6>mist-boot-log: cnss-daemon ${init.svc.cnss-daemon}"
+
+on property:init.svc.vendor.audio-hal-aidl=*
+    write /dev/kmsg "<6>mist-boot-log: vendor.audio-hal-aidl ${init.svc.vendor.audio-hal-aidl}"
+
+on property:init.svc.vendor.thermal-hal=*
+    write /dev/kmsg "<6>mist-boot-log: vendor.thermal-hal ${init.svc.vendor.thermal-hal}"
+
+on property:init.svc.mi_thermald=*
+    write /dev/kmsg "<6>mist-boot-log: mi_thermald ${init.svc.mi_thermald}"
+
+on property:init.svc.vendor.fps_hal=*
+    write /dev/kmsg "<6>mist-boot-log: vendor.fps_hal ${init.svc.vendor.fps_hal}"
+
+on property:init.svc.surfaceflinger=*
+    write /dev/kmsg "<6>mist-boot-log: surfaceflinger ${init.svc.surfaceflinger}"
+
+on property:init.svc.zygote=*
+    write /dev/kmsg "<6>mist-boot-log: zygote ${init.svc.zygote}"
+
+on property:init.svc.bootanim=*
+    write /dev/kmsg "<6>mist-boot-log: bootanim ${init.svc.bootanim}"
+
 service mist_boot_log /system_ext/bin/mist_boot_log
     class core
     user root

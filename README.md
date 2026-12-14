@@ -32,10 +32,22 @@ Recovery carries forward the touch, USB, sideload, and `RGBX_8888`
 configuration from the LineageOS 23.2 mist recovery tree at
 `43a9a7c5818154903667384b725fc2cfcd67f8f3`.
 
-Debug builds keep the current and preceding Android boot captures in
-`/metadata/mist-logs`. The recorder starts before userdata mount, preserves
-early kernel and logcat output, and periodically saves recent logs and boot
-service state. If the phone stays on the Mi logo, reboot directly to Lineage
-Recovery and enable ADB so the capture can be pulled before another Android
-boot. The recorder depends on `/metadata` and second-stage init. Failures before
-that point still require pstore or first-stage diagnostics.
+Debug builds keep two Android boot captures under `/metadata/mist-logs`.
+If the phone stays on the Mi logo, reboot directly to Lineage Recovery and
+enable ADB. Pull both `current` and `previous` before another Android boot.
+Treat these files as private diagnostics.
+
+The `android` directory contains main, system and crash logcat output. The
+`kernel` directory contains the kernel stream and init service transitions.
+In each directory, concatenate numbered segments in numeric order, decoding
+each `.gz` separately and including the last plain `.txt` segment. A reset
+can leave both formats for one number. Use the complete gzip copy once, or
+the raw copy if decompression fails. Ignore `next.gz`. The `events.txt` files
+index key events from completed segments. Check `state.txt` and `thermal.txt`
+for the last service snapshot and thermal zone names.
+
+The recorder needs second-stage init and mounted metadata. It flushes during
+boot because a forced reset may give no warning. Once a stream reaches its
+budget, `rolling` records the first tail segment. Gaps in segment numbers
+show where older tail data expired. Low free space stops capture and leaves
+`stopped.txt`. Check pstore for failures before the recorder starts.
