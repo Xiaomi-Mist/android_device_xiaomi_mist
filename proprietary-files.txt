@@ -292,6 +292,7 @@ vendor/lib64/libMiDispDevManager.so
 vendor/lib64/libMiPhotoFilter.so
 vendor/lib64/libOpenCL.so
 vendor/lib64/libQSEEComAPI.so
+vendor/lib64/libQTEEConnector_listener.so|041952f93b2c31d96537811f595e18a49e2e64b5
 vendor/lib64/libadsp_default_listener.so
 vendor/lib64/libadsprpc.so
 vendor/lib64/libQtiRilLoadable.so
