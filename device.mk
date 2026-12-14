@@ -34,6 +34,7 @@ PRODUCT_PACKAGES += \
     hwservicemanager \
     ims-ext-common \
     ims_ext_common.xml \
+    libcodec2_hidl_plugin \
     mist-load-modules \
     qti-telephony-hidl-wrapper \
     qti-telephony-utils \

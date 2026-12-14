@@ -327,7 +327,7 @@ vendor/lib64/libcamxswispiqmodule.so
 vendor/lib64/libcdsprpc.so
 vendor/lib64/libchilog.so
 vendor/lib64/libcneapiclient.so
-vendor/lib64/libcodec2_hidl_plugin.so
+vendor/lib64/libcodec2_hidl_plugin.so;EXTRACT_ONLY
 vendor/lib64/libcolortempmode.so
 vendor/lib64/libcom.qti.chinodeutils.so
 vendor/lib64/libconfigdb.so
