@@ -17,7 +17,6 @@
 /dev/xiaomi-fp    u:object_r:vendor_mist_fingerprint_device:s0
 /odm/bin/hw/android\.hardware\.weaver    u:object_r:hal_weaver_default_exec:s0
 /vendor/bin/hw/android\.hardware\.biometrics\.fingerprint-service\.odm    u:object_r:hal_fingerprint_default_exec:s0
-/data/vendor/face(/.*)?    u:object_r:face_vendor_data_file:s0
 /vendor/bin/hw/mifaced    u:object_r:hal_face_default_exec:s0
 /vendor/bin/mist-load-modules    u:object_r:vendor_modinstall-sh_exec:s0
 /odm/bin/hw/vendor\.xiaomi\.hw\.touchfeature-service    u:object_r:vendor_mist_touchfeature_exec:s0
@@ -43,6 +42,3 @@
 /vendor/bin/mist-modem-config    u:object_r:vendor_qti_init_shell_exec:s0
 /vendor/bin/mi_thermald    u:object_r:mi_thermald_exec:s0
 /data/vendor/thermal(/.*)?    u:object_r:vendor_mist_thermal_data_file:s0
-
-/vendor/bin/mist_display_param_init    u:object_r:vendor_mist_display_param_init_exec:s0
-/data/vendor/display/DF_Param(_Bak)?\.xml    u:object_r:vendor_mist_display_param_file:s0

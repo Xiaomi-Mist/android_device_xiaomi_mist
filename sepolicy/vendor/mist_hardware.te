@@ -163,8 +163,6 @@ allow hal_nfc_default vendor_mist_tms_nfc_service:service_manager { add find };
 neverallow { domain -hal_nfc_default } vendor_mist_tms_nfc_service:service_manager add;
 allow { nfc hal_secure_element_default } vendor_mist_tms_nfc_service:service_manager find;
 
-# MiWeaver opens its secure session through the Qualcomm GP app connector.
-hal_client_domain(hal_weaver_default, vendor_hal_qteeconnector)
 type vendor_mist_miweaver_service, hal_service_type, protected_service, service_manager_type;
 allow hal_weaver_default vendor_mist_miweaver_service:service_manager { add find };
 neverallow { domain -hal_weaver_default } vendor_mist_miweaver_service:service_manager add;
@@ -199,26 +197,3 @@ set_prop(rild, vendor_mist_radio_cta_prop)
 vendor_internal_prop(vendor_mist_cnss_address_prop)
 set_prop(vendor_wcnss_service, vendor_mist_cnss_address_prop)
 get_prop(rild, vendor_mist_cnss_address_prop)
-
-# Bluetooth and CNSS can supply the controller address. Only CNSS sets Wi-Fi's.
-vendor_internal_prop(vendor_mist_bt_address_prop)
-set_prop(hal_bluetooth_default, vendor_mist_bt_address_prop)
-set_prop(vendor_wcnss_service, vendor_mist_bt_address_prop)
-get_prop(rild, vendor_mist_bt_address_prop)
-
-# Initialize DisplayFeature parameters only when absent, preserving user settings.
-type vendor_mist_display_param_init, domain;
-type vendor_mist_display_param_init_exec, exec_type, vendor_file_type, file_type;
-type vendor_mist_display_param_file, file_type, data_file_type;
-init_daemon_domain(vendor_mist_display_param_init)
-allow vendor_mist_display_param_init vendor_display_vendor_data_file:dir rw_dir_perms;
-type_transition vendor_mist_display_param_init vendor_display_vendor_data_file:file vendor_mist_display_param_file;
-allow vendor_mist_display_param_init vendor_mist_display_param_file:file { create_file_perms link };
-allow vendor_mist_displayfeature vendor_mist_display_param_file:file create_file_perms;
-allow vendor_mist_displayfeature vendor_display_vendor_data_file:dir remove_name;
-type_transition vendor_mist_displayfeature vendor_display_vendor_data_file:file vendor_mist_display_param_file "DF_Param.xml";
-type_transition vendor_mist_displayfeature vendor_display_vendor_data_file:file vendor_mist_display_param_file "DF_Param_Bak.xml";
-
-# Only the radio needs to publish its runtime identifiers. Keep these vendor-private.
-vendor_internal_prop(vendor_mist_radio_identity_prop)
-set_prop(rild, vendor_mist_radio_identity_prop)

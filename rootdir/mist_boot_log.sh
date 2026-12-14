@@ -141,7 +141,6 @@ save_state() {
         read -r uptime unused </proc/uptime
         printf 'uptime=%s\n' "$uptime"
         for prop in ro.build.fingerprint ro.boot.slot_suffix \
-            dalvik.vm.heapsize dalvik.vm.heapgrowthlimit \
             ro.boot.product.vendor.sku ro.boottime.vendor.audio-hal-aidl ro.boottime.audioserver \
             logd.ready init.svc.logd ro.boottime.vendor.qseecomd ro.boottime.vendor.keymint-qti \
             init.svc.keystore2 init.svc.vold ro.boottime.init.mount.data \
@@ -175,15 +174,7 @@ boot_finished() {
 }
 
 samples=0
-# A framework crash can restart boot animation after BOOT_COMPLETED.
-# Keep recording until the completed state persists for about 30 seconds.
-stable_samples=0
-while [ "$stable_samples" -lt 15 ]; do
-    if boot_finished; then
-        stable_samples=$((stable_samples + 1))
-    else
-        stable_samples=0
-    fi
+while ! boot_finished; do
     # Stop before the two active segments can consume the filesystem reserve.
     if ! space_available; then
         echo "Low metadata space" >"$current/stopped.txt"

@@ -65,31 +65,9 @@ PRODUCT_PACKAGES += \
 # Select the Ravelin audio policy when bootconfig supplies no vendor SKU.
 PRODUCT_VENDOR_PROPERTIES += ro.boot.product.vendor.sku?=ravelin
 
-# The vendor codec stores and the software codec APEX use AIDL.
-PRODUCT_VENDOR_PROPERTIES += media.c2.hal.selection=aidl
-PRODUCT_SYSTEM_PROPERTIES += debug.stagefright.c2inputsurface=-1
-
-# Match the two physical slots exposed by the stock radio service.
-PRODUCT_SYSTEM_EXT_PROPERTIES += ro.telephony.sim_slots.count=2
-PRODUCT_SYSTEM_PROPERTIES += ro.telephony.default_network=33,33 telephony.lteOnCdmaDevice=1
-
-# Match the stock ART heap profile. Without it AndroidRuntime defaults to 16 MiB.
 PRODUCT_SYSTEM_PROPERTIES += \
-    dalvik.vm.heapstartsize=8m \
-    dalvik.vm.heapsize=512m \
-    dalvik.vm.heapgrowthlimit=256m \
-    dalvik.vm.heaptargetutilization=0.75 \
-    dalvik.vm.heapminfree=2m \
-    dalvik.vm.heapmaxfree=8m \
     ro.fastbootd.available=true \
     ro.opengles.version=196610
-
-# Panel calibration and first-boot DisplayFeature defaults.
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/display/DF_Param.defaults.xml:$(TARGET_COPY_OUT_VENDOR)/etc/DF_Param.defaults.xml \
-    $(LOCAL_PATH)/configs/display/display_id_4630947209283464321.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/displayconfig/display_id_4630947209283464321.xml
-
-PRODUCT_PACKAGES += mist_display_param_init
 
 MIST_FEATURES := \
     android.hardware.biometrics.face \
