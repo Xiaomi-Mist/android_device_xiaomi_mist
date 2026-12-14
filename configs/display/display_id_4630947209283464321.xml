@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<displayConfiguration>
+    <screenBrightnessMap>
+        <point>
+            <value>0.001709819</value>
+            <nits>2.0</nits>
+        </point>
+        <point>
+            <value>0.49975574</value>
+            <nits>700.0</nits>
+        </point>
+        <point>
+            <value>1.0</value>
+            <nits>1200.0</nits>
+        </point>
+    </screenBrightnessMap>
+</displayConfiguration>

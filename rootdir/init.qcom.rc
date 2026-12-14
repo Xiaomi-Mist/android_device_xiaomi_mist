@@ -33,6 +33,8 @@ on post-fs-data
     mkdir /data/vendor/camera 0770 camera camera
     mkdir /data/vendor/display 0770 system graphics
     restorecon_recursive /data/vendor/display
+    exec_start vendor.mist-display-param-init
+    restorecon_recursive /data/vendor/face
     mkdir /data/vendor/firmware 0771 system system
     mkdir /data/vendor/location 0770 gps gps
     mkdir /data/vendor/location/mq 0770 gps gps
@@ -114,3 +116,10 @@ service ssgqmigd /vendor/bin/ssgqmigd
 on property:sys.shutdown.requested=*
     stop cnss-daemon
     stop vendor.per_proxy
+
+service vendor.mist-display-param-init /vendor/bin/mist_display_param_init
+    class core
+    user system
+    group graphics
+    disabled
+    oneshot

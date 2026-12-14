@@ -19,6 +19,9 @@ userdebug_or_eng(`
   allow mist_boot_log self:global_capability2_class_set syslog;
   allow mist_boot_log kernel:system syslog_read;
   allow mist_boot_log kmsg_device:chr_file { getattr open read };
+  # dmesg probes its own output FIFO with TCGETS.
+  allowxperm mist_boot_log mist_boot_log_file:fifo_file ioctl 0x5401;
+  get_prop(mist_boot_log, dalvik_config_prop)
   read_logd(mist_boot_log)
 
   get_prop(mist_boot_log, boottime_prop)

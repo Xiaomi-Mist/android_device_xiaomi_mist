@@ -29,4 +29,7 @@ recovery_only(`
   get_prop(recovery, adb_timeout_prop)
   get_prop(recovery, adbd_prop)
   get_prop(recovery, adbd_tradeinmode_prop)
+  get_prop(recovery, aiseal_prop)
+  get_prop(recovery, apexd_config_prop)
+  get_prop(recovery, apexd_payload_metadata_prop)
 ')

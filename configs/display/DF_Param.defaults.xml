@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+    <Expert>
+        <Enable>0</Enable>
+        <Gamut>0</Gamut>
+        <R>255</R>
+        <G>255</G>
+        <B>255</B>
+        <H>0</H>
+        <S>0</S>
+        <V>0</V>
+        <Contrast>0</Contrast>
+        <Gamma>220</Gamma>
+    </Expert>
+</root>
