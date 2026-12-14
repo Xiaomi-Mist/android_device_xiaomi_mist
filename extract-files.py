@@ -73,6 +73,23 @@ blob_fixups = {
     "vendor/lib64/sensors.ssc.so": private_library_dependencies(
         "android.hardware.graphics.allocator-V2-ndk",
     ),
+    "vendor/lib64/libqtigefar.so": private_library_dependencies(
+        "android.hardware.audio.core-V1-ndk",
+        "android.media.audio.common.types-V2-ndk",
+    ),
+    "vendor/lib64/android.hardware.audio.common-V2-ndk_mist.so": private_library_dependencies(
+        "android.media.audio.common.types-V2-ndk",
+    ),
+    "vendor/lib64/android.hardware.audio.core-V1-ndk_mist.so": private_library_dependencies(
+        "android.hardware.audio.common-V2-ndk",
+        "android.hardware.audio.core.sounddose-V1-ndk",
+        "android.hardware.audio.effect-V1-ndk",
+        "android.media.audio.common.types-V2-ndk",
+    ),
+    "vendor/lib64/android.hardware.audio.effect-V1-ndk_mist.so": private_library_dependencies(
+        "android.hardware.audio.common-V2-ndk",
+        "android.media.audio.common.types-V2-ndk",
+    ),
     "vendor/lib64/hw/libaudiocorehal.qti.so": private_library_dependencies(
         "android.hardware.audio.core.sounddose-V1-ndk",
         "libaudioserviceexampleimpl",
