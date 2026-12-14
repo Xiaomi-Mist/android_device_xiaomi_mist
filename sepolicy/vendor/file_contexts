@@ -11,6 +11,9 @@
 /dev/ufs-bsg0    u:object_r:vendor_bsg_device:s0
 
 /dev/tms_nfc    u:object_r:nfc_device:s0
+/mnt/vendor/persist/goodix(/.*)?    u:object_r:vendor_mist_persist_goodix_file:s0
+/data/vendor/fpdata(/.*)?    u:object_r:vendor_mist_fingerprint_data_file:s0
+/dev/socket/fpsensor_socket    -s    u:object_r:vendor_mist_fingerprint_socket:s0
 /dev/xiaomi-fp    u:object_r:vendor_mist_fingerprint_device:s0
 /odm/bin/hw/android\.hardware\.weaver    u:object_r:hal_weaver_default_exec:s0
 /vendor/bin/hw/android\.hardware\.biometrics\.fingerprint-service\.odm    u:object_r:hal_fingerprint_default_exec:s0

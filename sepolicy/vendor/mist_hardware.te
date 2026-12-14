@@ -8,6 +8,50 @@ allow hal_fingerprint_default vendor_mist_fingerprint_device:chr_file rw_file_pe
 allow hal_fingerprint_default vendor_dmabuf_qseecom_heap_device:chr_file r_file_perms;
 allow hal_fingerprint_default vendor_dmabuf_qseecom_ta_heap_device:chr_file r_file_perms;
 
+# Both Xiaomi extensions are published by the stock fingerprint process.
+type vendor_mist_fingerprint_extension_service, service_manager_type, hal_service_type;
+type vendor_mist_fingerprint_tunnel_service, service_manager_type, hal_service_type;
+add_service(hal_fingerprint_default, vendor_mist_fingerprint_extension_service)
+add_service(hal_fingerprint_default, vendor_mist_fingerprint_tunnel_service)
+
+type vendor_mist_fingerprint_socket, file_type;
+type vendor_mist_fingerprint_data_file, file_type, data_file_type;
+type vendor_mist_persist_goodix_file, file_type, vendor_persist_type;
+allow init vendor_mist_fingerprint_socket:sock_file create_file_perms;
+allow vendor_init vendor_mist_fingerprint_data_file:dir create_dir_perms;
+allow hal_fingerprint_default vendor_mist_fingerprint_data_file:dir create_dir_perms;
+allow hal_fingerprint_default vendor_mist_fingerprint_data_file:file create_file_perms;
+allow tee { vendor_mist_fingerprint_data_file vendor_mist_persist_goodix_file }:dir {
+    add_name create getattr open read remove_name search write
+};
+allow tee { vendor_mist_fingerprint_data_file vendor_mist_persist_goodix_file }:file {
+    create getattr open read unlink write
+};
+
+# The Goodix optical sensor receives press events and drives local HBM.
+type vendor_mist_fod_touch_sysfs, fs_type, sysfs_type;
+type vendor_mist_fod_control_sysfs, fs_type, sysfs_type;
+allow hal_fingerprint_default self:netlink_socket { bind create getattr getopt read setopt write };
+allow hal_fingerprint_default input_device:dir { getattr open read search };
+allow hal_fingerprint_default input_device:chr_file { getattr ioctl open read write };
+allowxperm hal_fingerprint_default input_device:chr_file ioctl 0x4506;
+allow hal_fingerprint_default vendor_mist_display_device:chr_file { ioctl open read write };
+allow hal_fingerprint_default vendor_mist_fod_touch_sysfs:file { getattr open read };
+allow hal_fingerprint_default vendor_mist_fod_control_sysfs:file { getattr open read write };
+allow vendor_mist_displayfeature vendor_mist_fod_control_sysfs:file rw_file_perms;
+allow vendor_init { vendor_mist_fod_touch_sysfs vendor_mist_fod_control_sysfs }:file setattr;
+
+type vendor_mist_palm_sensor_sysfs, fs_type, sysfs_type;
+allow vendor_init vendor_mist_palm_sensor_sysfs:file setattr;
+allow hal_sensors_default vendor_mist_palm_sensor_sysfs:file { getattr open read write };
+
+vendor_internal_prop(vendor_mist_radio_sim_status_prop)
+set_prop(rild, vendor_mist_radio_sim_status_prop)
+
+# Adreno queries the Qualcomm profile service from the rendering process.
+hal_client_domain(surfaceflinger, vendor_hal_qspmhal)
+hal_client_domain(bootanim, vendor_hal_qspmhal)
+
 hal_attribute(mist_touchfeature)
 type vendor_mist_touchfeature, domain;
 type vendor_mist_touchfeature_exec, exec_type, vendor_file_type, file_type;

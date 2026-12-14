@@ -4,6 +4,8 @@ vendor.qti.hardware.radio.qcriNvOpt.IqcriNvOpt/qcrinvopt0    u:object_r:vendor_h
 vendor.qti.hardware.radio.qcriNvOpt.IqcriNvOpt/qcrinvopt1    u:object_r:vendor_hal_telephony_service2:s0
 vendor.tms.tmsnfc_aidl.ITmsNfc/default    u:object_r:vendor_mist_tms_nfc_service:s0
 vendor.xiaomi.hardware.displayfeature_aidl.IDisplayFeature/default    u:object_r:vendor_mist_displayfeature_service:s0
+vendor.xiaomi.hardware.fingerprintextension.IXiaomiFingerprint/default    u:object_r:vendor_mist_fingerprint_extension_service:s0
+vendor.xiaomi.hardware.fx.tunnel.IMiFxTunnel/default    u:object_r:vendor_mist_fingerprint_tunnel_service:s0
 vendor.xiaomi.hardware.miauthsecretd.ICpaceService/default    u:object_r:vendor_mist_miweaver_service:s0
 vendor.xiaomi.hardware.micharge.IMiCharge/default    u:object_r:vendor_mist_charge_service:s0
 vendor.xiaomi.hardware.oldcredential.IOldCredentialService/default    u:object_r:vendor_mist_miweaver_service:s0

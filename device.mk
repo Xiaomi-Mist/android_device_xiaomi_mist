@@ -40,6 +40,7 @@ PRODUCT_PACKAGES += \
     libcodec2_hidl_plugin \
     libwifi-hal-ctrl \
     mist-load-modules \
+    mist_mixer_paths_ravelin_qrd \
     qti-telephony-hidl-wrapper \
     qti-telephony-utils \
     qti_telephony_hidl_wrapper.xml \

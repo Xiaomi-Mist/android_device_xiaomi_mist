@@ -10,3 +10,8 @@ HAIO_LOG_LEVEL                          u:object_r:camera_config_prop:s0 exact s
 HCOPR_API_DEBUG_LEVEL                   u:object_r:camera_config_prop:s0 exact string
 RUNTIME_OVERRIDE_LOG_LEVEL              u:object_r:camera_config_prop:s0 exact string
 RUNTIME_OVERRIDE_OPENCL_MEM_TYPE        u:object_r:camera_config_prop:s0 exact string
+
+# Read-only compatibility queries from RIL and remote storage.
+ro.cust.test                    u:object_r:exported_system_prop:s0 exact string
+ro.mi.os.version.incremental    u:object_r:exported_system_prop:s0 exact string
+ro.miui.customized.region       u:object_r:exported_system_prop:s0 exact string

@@ -41,12 +41,25 @@ blob_fixups = {
     .clear_symbol_version("AHardwareBuffer_lock")
     .clear_symbol_version("AHardwareBuffer_release")
     .clear_symbol_version("AHardwareBuffer_unlock"),
+    # These stock callers use the 776-byte XMLDocument layout. The platform
+    # constructor writes 880 bytes, corrupting the display parser's stack.
     (
-        "vendor/lib64/libdpps.so",
+        "vendor/bin/hw/audiohalservice.qti",
+        "vendor/lib64/hw/libaudioeffecthal.qti.so",
+        "vendor/lib64/libaudiocloudctrl.so",
+        "vendor/lib64/liblearningmodule.so",
+        "vendor/lib64/libsnapdragoncolor-manager.so",
+    ): private_library_dependencies("libtinyxml2"),
+    "vendor/lib64/libdpps.so": private_library_dependencies(
+        "android.frameworks.sensorservice-V1-ndk",
+        "libtinyxml2",
+    ),
+    (
         "vendor/lib64/libmifpext_fod.so",
         "vendor/lib64/libsensorndkbridge_mist.so",
     ): private_library_dependencies("android.frameworks.sensorservice-V1-ndk"),
     "odm/bin/hw/vendor.xiaomi.sensor.citsensorservice.aidl": private_library_dependencies(
+        "libtinyxml2",
         "android.frameworks.sensorservice-V1-ndk",
         "android.hardware.graphics.allocator-V2-ndk",
         "android.hardware.graphics.common-V5-ndk",
@@ -85,6 +98,7 @@ blob_fixups = {
         "vendor/lib64/camx.device-impl.so",
         "vendor/lib64/camx.provider-impl.so",
     ): private_library_dependencies(
+        "libtinyxml2",
         "android.hardware.camera.device-V1-ndk",
         "android.hardware.camera.provider-V1-ndk",
         "libgralloctypes",
@@ -100,6 +114,7 @@ blob_fixups = {
         "android.hardware.graphics.allocator-V2-ndk",
     ),
     "vendor/bin/hw/vendor.qti.hardware.display.composer-service": private_library_dependencies(
+        "libtinyxml2",
         "android.hardware.graphics.allocator-V2-ndk",
         "android.hardware.graphics.composer3-V3-ndk",
         "libgralloctypes",
@@ -188,6 +203,7 @@ blob_fixups = {
         "vendor/lib64/libdisplayfeatureservice.so",
     ): private_library_dependencies("libgui"),
     "vendor/lib64/hw/displayfeature.default.so": private_library_dependencies(
+        "libtinyxml2",
         "libgui",
         "vendor.qti.hardware.display.color-V1-ndk",
         "vendor.qti.hardware.display.postproc-V1-ndk",
@@ -251,6 +267,10 @@ blob_fixups = {
     "vendor/etc/init/qms.rc": blob_fixup().regex_replace(
         r"(?m)^(service vendor\.qms /vendor/bin/qms)$",
         r"\1\n    user root",
+    ),
+    "vendor/etc/init/fingerprint-odm.rc": blob_fixup().regex_replace(
+        re.escape("android.hardware.biometrics.fingerprint.IFingerprint/virtual"),
+        "android.hardware.biometrics.fingerprint.IFingerprint/default",
     ),
     "vendor/etc/init/vendor.dpmd.rc": blob_fixup().regex_replace(
         r"(?m)^(service vendor\.dpmd /vendor/bin/vendor\.dpmd\n    class late_start)$",

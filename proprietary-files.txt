@@ -524,6 +524,7 @@ vendor/lib64/libopencv3a.so
 vendor/lib64/libos.so
 vendor/lib64/libpal_net_if.so
 vendor/lib64/libpalclient.so
+vendor/lib64/libpalipcservice.so
 vendor/lib64/libpaperMode.so
 vendor/lib64/libpasn.so
 vendor/lib64/libpdmapper.so
@@ -651,6 +652,7 @@ vendor/lib64/libthermalclient.so
 vendor/lib64/libthreadutils.so
 vendor/lib64/libtime_genoff.so
 vendor/lib64/libtinycompress.so
+vendor/lib64/libtinyxml2.so:vendor/lib64/libtinyxml2_mist.so;FIX_SONAME
 vendor/lib64/libtinyxml2_1.so
 vendor/lib64/libtms_log_record.so
 vendor/lib64/libtms_seimpl_tee.so

@@ -32,3 +32,11 @@ install_symlink {
     installed_location: "firmware/wlanmdsp.otaupdate",
     symlink_target: "/data/vendor/firmware/wlanmdsp.mbn",
 }
+
+// The stock MCS calibration client looks in /vendor/etc before SKU selection.
+install_symlink {
+    name: "mist_mixer_paths_ravelin_qrd",
+    vendor: true,
+    installed_location: "etc/mixer_paths_ravelin_qrd.xml",
+    symlink_target: "audio/sku_ravelin/mixer_paths_ravelin_qrd.xml",
+}

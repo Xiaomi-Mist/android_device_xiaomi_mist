@@ -22,3 +22,9 @@ genfscon sysfs /devices/virtual/mi_display/disp_feature/disp-DSI-0/panel_info u:
 genfscon sysfs /devices/virtual/mi_display/disp_feature/disp-DSI-0/disp_count u:object_r:vendor_mist_display_count_sysfs:s0
 genfscon sysfs /devices/virtual/mi_display/disp_feature/disp-DSI-1/disp_count u:object_r:vendor_mist_display_count_sysfs:s0
 genfscon sysfs /devices/platform/soc/1d84000.ufshc/host0/target0:0:0/0:0:0:0/block/sda/queue/discard_max_bytes u:object_r:vendor_sysfs_mmc_host:s0
+
+genfscon sysfs /devices/virtual/touch/touch_dev/palm_sensor u:object_r:vendor_mist_palm_sensor_sysfs:s0
+genfscon sysfs /devices/virtual/touch/touch_dev/fod_press_status u:object_r:vendor_mist_fod_touch_sysfs:s0
+genfscon sysfs /devices/virtual/touch/touch_dev/resolution_factor u:object_r:vendor_mist_fod_touch_sysfs:s0
+genfscon sysfs /devices/platform/soc/soc:xiaomi_fingerprint/fingerdown u:object_r:vendor_mist_fod_control_sysfs:s0
+genfscon sysfs /devices/virtual/mi_display/disp_feature/disp-DSI-0/disp_param u:object_r:vendor_mist_fod_control_sysfs:s0

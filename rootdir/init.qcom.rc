@@ -23,6 +23,8 @@ on late-fs
     mount_all --late
 
 on post-fs-data
+    restorecon_recursive /mnt/vendor/persist/goodix
+    restorecon_recursive /data/vendor/fpdata
     mkdir /data/vendor/audio 0770 audio audio
     mkdir /data/vendor/audio/acdbdata 0770 media audio
     mkdir /data/vendor/audio/acdbdata/delta 0770 media audio

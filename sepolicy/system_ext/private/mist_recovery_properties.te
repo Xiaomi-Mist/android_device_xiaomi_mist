@@ -26,4 +26,7 @@ recovery_only(`
 
   get_prop(recovery, aac_drc_prop)
   get_prop(recovery, adaptive_haptics_prop)
+  get_prop(recovery, adb_timeout_prop)
+  get_prop(recovery, adbd_prop)
+  get_prop(recovery, adbd_tradeinmode_prop)
 ')
