@@ -38,6 +38,7 @@ PRODUCT_PACKAGES += \
     ims-ext-common \
     ims_ext_common.xml \
     libcodec2_hidl_plugin \
+    libwifi-hal-ctrl \
     mist-load-modules \
     qti-telephony-hidl-wrapper \
     qti-telephony-utils \
