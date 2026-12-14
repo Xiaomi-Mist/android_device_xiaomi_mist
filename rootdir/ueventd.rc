@@ -20,6 +20,12 @@ subsystem mem_buf_vm
 /dev/dma_heap/qcom,*         0444   system        system
 /dev/mdss_rotator            0664   system        system
 
+# CamX opens media-controller and V4L2 nodes as cameraserver in the camera group.
+/dev/media*                  0660   system        camera
+/dev/video*                  0660   system        camera
+/dev/v4l-subdev*             0660   system        camera
+/dev/msm_camera/*            0660   system        camera
+
 # FastRPC permissions used by the stock audio and DSP services.
 /dev/adsprpc-smd             0664   system        system
 /dev/fastrpc-adsp            0664   system        system
@@ -29,6 +35,11 @@ subsystem mem_buf_vm
 /dev/fastrpc-adsp-secure     0644   system        system
 /dev/fastrpc-cdsp-secure     0644   system        system
 /dev/fastrpc-sdsp-secure     0644   system        system
+
+# Stock Qualcomm audio GPR and Bluetooth transport nodes.
+/dev/aud_pasthru_adsp        0660   system        audio
+/dev/btpower                 0660   bluetooth     system
+/dev/btfmcodec_dev           0660   bluetooth     system
 
 /dev/tms_nfc                 0660   nfc           nfc
 /dev/xiaomi-fp               0660   system        system

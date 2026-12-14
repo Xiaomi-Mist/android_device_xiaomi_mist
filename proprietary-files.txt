@@ -282,6 +282,8 @@ vendor/lib64/hw/vulkan.adreno.so
 vendor/lib64/lib-imscommon.so
 vendor/lib64/lib-imsdcservice.so
 vendor/lib64/lib-imsdpl.so
+vendor/lib64/lib-imsrcsservice.so
+vendor/lib64/lib-imsservice.so
 vendor/lib64/lib-imsvtcore.so
 vendor/lib64/lib-rtpcommon.so
 vendor/lib64/lib-rtpcore.so
@@ -353,6 +355,8 @@ vendor/lib64/libdisplayconfig.qti.so
 vendor/lib64/libdisplaydebug.so
 vendor/lib64/libdisplayfeature.so
 vendor/lib64/libdisplayfeatureservice.so
+vendor/lib64/libdisplayqos.so
+vendor/lib64/libdisplayskuutils.so
 vendor/lib64/libdither.so
 vendor/lib64/libdmabufheap.so:vendor/lib64/libdmabufheap_mist.so;FIX_SONAME
 vendor/lib64/libdrmfs.so
@@ -369,6 +373,7 @@ vendor/lib64/libfilefinder.so
 vendor/lib64/libflatmode.so
 vendor/lib64/libfpsmonitor.so
 vendor/lib64/libgf_hal.so
+vendor/lib64/libgnss.so
 vendor/lib64/libgps.utils.so
 vendor/lib64/libgpu_tonemapper.so
 vendor/lib64/libgralloc.qti.so
@@ -383,6 +388,7 @@ vendor/lib64/libhidparser.so
 vendor/lib64/libhistogram.so
 vendor/lib64/libhistprocess.so
 vendor/lib64/libidl.so
+vendor/lib64/libintervmipc.so
 vendor/lib64/libipanat.so
 vendor/lib64/libizat_client_api.so
 vendor/lib64/libizat_core.so
@@ -391,6 +397,7 @@ vendor/lib64/libkeymasterdeviceutils.so
 vendor/lib64/libkeymasterutils.so
 vendor/lib64/libkeystore-engine-wifi-hidl.so
 vendor/lib64/liblbs_core.so
+vendor/lib64/liblearningmodule.so
 vendor/lib64/libllvm-glnext.so
 vendor/lib64/libloc_api_v02.so
 vendor/lib64/libloc_base_util.so
@@ -398,6 +405,8 @@ vendor/lib64/libloc_core.so
 vendor/lib64/libloc_mq_client.so
 vendor/lib64/libloc_util.so
 vendor/lib64/liblocation_api.so
+vendor/lib64/liblocationservice.so
+vendor/lib64/liblocationservice_glue.so
 vendor/lib64/liblocdiagiface.so
 vendor/lib64/liblowi_client.so
 vendor/lib64/liblowi_common.so
@@ -405,6 +414,7 @@ vendor/lib64/liblx-ar_util.so
 vendor/lib64/liblx-osal.so
 vendor/lib64/libmapperutils.so
 vendor/lib64/libmdmdetect.so
+vendor/lib64/libmemperfd.so
 vendor/lib64/libmemutils.so
 vendor/lib64/libmi-stc-HW-modulate.so
 vendor/lib64/libmiBrightness.so
@@ -448,6 +458,12 @@ vendor/lib64/libperfioctl.so
 vendor/lib64/libperipheral_client.so
 vendor/lib64/libpichdralgo.so
 vendor/lib64/libq-perflog.so
+vendor/lib64/libqc2audio_base.so
+vendor/lib64/libqc2audio_basecodec.so
+vendor/lib64/libqc2audio_core.so
+vendor/lib64/libqc2audio_hooks.so
+vendor/lib64/libqc2audio_platform.so
+vendor/lib64/libqc2audio_utils.so
 vendor/lib64/libqcbor.so
 vendor/lib64/libqcc_file_agent.so
 vendor/lib64/libqcc_sdk.so
@@ -459,6 +475,7 @@ vendor/lib64/libqcodec2_core.so
 vendor/lib64/libqcodec2_hooks.so
 vendor/lib64/libqcodec2_platform.so
 vendor/lib64/libqcodec2_utils.so
+vendor/lib64/libqcodec2_v4l2codec.so
 vendor/lib64/libqcrilNr.so
 vendor/lib64/libqcrilNrFramework.so
 vendor/lib64/libqcrilNrLogger.so
@@ -484,6 +501,8 @@ vendor/lib64/libqservice.so
 vendor/lib64/libqspm-mem-utils-vendor.so
 vendor/lib64/libqti-perfd-client.so
 vendor/lib64/libqti-perfd.so
+vendor/lib64/libqti-perfextn-intf.so
+vendor/lib64/libqti-qesdk-secure.so
 vendor/lib64/libqti-s3tf.so
 vendor/lib64/libqti-scenariod.so
 vendor/lib64/libqti-util.so
@@ -505,6 +524,7 @@ vendor/lib64/libsdm-color.so
 vendor/lib64/libsdm-disp-vndapis.so
 vendor/lib64/libsdmcore.so
 vendor/lib64/libsdmdal.so
+vendor/lib64/libsdmextension.so
 vendor/lib64/libsdmutils.so
 vendor/lib64/libsdr2hdr.so
 vendor/lib64/libseclog.so
@@ -521,6 +541,7 @@ vendor/lib64/libssd.so
 vendor/lib64/libsynx.so
 vendor/lib64/libsys_info_cache.so
 vendor/lib64/libsystem_health_mon2.so
+vendor/lib64/libtestutils.so
 vendor/lib64/libthermalclient.so
 vendor/lib64/libthreadutils.so
 vendor/lib64/libtime_genoff.so
@@ -532,12 +553,15 @@ vendor/lib64/libtruetone.so
 vendor/lib64/libui.so:vendor/lib64/libui_mist.so;FIX_SONAME
 vendor/lib64/libvideomode.so
 vendor/lib64/libvideotxr.so
+vendor/lib64/libvmfilexfer.so
 vendor/lib64/libvmmem.so
+vendor/lib64/libwifi-hal-ctrl.so
 vendor/lib64/libwifi-hal.so
 vendor/lib64/libwifiobserver.so
 vendor/lib64/libwpa_client.so
 vendor/lib64/libxiaomi_qcril.so
 vendor/lib64/libxml.so
+vendor/lib64/libxtadapter.so
 vendor/lib64/mediacas/libclearkeycasplugin.so
 vendor/lib64/mediadrm/libdrmclearkeyplugin.so
 vendor/lib64/nfc_nci.thn31nfc.tms.so
@@ -595,6 +619,8 @@ vendor/lib64/vendor.qti.ImsRtpService-V1-ndk.so
 vendor/lib64/vendor.qti.ImsRtpService-aidl-Impl.so
 vendor/lib64/vendor.qti.data.factoryservice-V1-ndk.so
 vendor/lib64/vendor.qti.data.mwqemaidlservice-V1-ndk.so
+vendor/lib64/vendor.qti.gnss-V7-ndk.so
+vendor/lib64/vendor.qti.gnss-service.so
 vendor/lib64/vendor.qti.hardware.agm-V1-ndk.so
 vendor/lib64/vendor.qti.hardware.bluetooth_sar-V1-ndk.so
 vendor/lib64/vendor.qti.hardware.bttpi-V3-ndk.so
@@ -644,8 +670,10 @@ vendor/lib64/vendor.qti.ims.callcapabilityaidlservice-V1-ndk.so
 vendor/lib64/vendor.qti.ims.configaidlservice-V1-ndk.so
 vendor/lib64/vendor.qti.ims.connectionaidlservice-V1-ndk.so
 vendor/lib64/vendor.qti.ims.factoryaidlservice-V1-ndk.so
+vendor/lib64/vendor.qti.ims.imscmaidlservice-V1-ndk.so
 vendor/lib64/vendor.qti.ims.rcssipaidlservice-V1-ndk.so
 vendor/lib64/vendor.qti.ims.rcsuceaidlservice-V1-ndk.so
+vendor/lib64/vendor.qti.ims.uceaidlservice-V1-ndk.so
 vendor/lib64/vendor.qti.latencyaidlservice-V1-ndk.so
 vendor/lib64/vendor.qti.memory.pasrmanager-V1-ndk.so
 vendor/lib64/vendor.qti.qccsyshal_aidl-V1-ndk.so
@@ -670,6 +698,7 @@ vendor/lib64/vendor.xiaomi.sensor.citsensorservice-V1-ndk.so
 odm/etc/init/android.hardware.weaver.rc
 odm/etc/init/vendor.xiaomi.hw.touchfeature-service.rc
 odm/etc/init/vendor.xiaomi.sensor.citsensorservice.aidl.rc
+odm/etc/vintf/manifest/android.hardware.weaver.xml
 odm/etc/vintf/manifest/vendor.xiaomi.hw.touchfeature-service.xml
 odm/etc/vintf/manifest/vendor.xiaomi.sensor.citsensorservice.aidl.xml
 vendor/etc/init/android.hardware.bluetooth@aidl-service-qti.rc
@@ -734,6 +763,7 @@ vendor/etc/vintf/manifest/audioeffectservice_qti.xml
 vendor/etc/vintf/manifest/bluetooth_audio.xml;EXTRACT_ONLY
 vendor/etc/vintf/manifest/bluetooth_hci.xml
 vendor/etc/vintf/manifest/bluetooth_sar.xml
+vendor/etc/vintf/manifest/bttpi-saidl.xml
 vendor/etc/vintf/manifest/c2_manifest_vendor.xml
 vendor/etc/vintf/manifest/c2_manifest_vendor_audio.xml
 vendor/etc/vintf/manifest/fingerprint-odm.xml
@@ -760,6 +790,7 @@ vendor/etc/vintf/manifest/vendor.qti.hardware.vibrator.service.xml;EXTRACT_ONLY
 vendor/etc/vintf/manifest/vendor.qti.ims.factoryaidlservice.xml
 vendor/etc/vintf/manifest/vendor.qti.ims.imscmaidlservice.xml
 vendor/etc/vintf/manifest/vendor.qti.ims.uceaidlservice.xml
+vendor/etc/vintf/manifest/vendor.qti.qspmhal-service.xml
 vendor/etc/vintf/manifest/vendor.xiaomi.hardware.displayfeature_aidl-service.xml
 vendor/etc/vintf/manifest/vendor.xiaomi.hardware.micharge.xml
 
