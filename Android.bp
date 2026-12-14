@@ -53,3 +53,38 @@ install_symlink {
     installed_location: "firmware/wlan/qca_cld/adrastea/WCNSS_qcom_cfg.ini",
     symlink_target: "/vendor/etc/wifi/adrastea/WCNSS_qcom_cfg.ini",
 }
+
+install_symlink {
+    name: "mist_pal_resource_config",
+    vendor: true,
+    installed_location: "etc/resourcemanager_ravelin_qrd.xml",
+    symlink_target: "audio/sku_ravelin/resourcemanager_ravelin_qrd.xml",
+}
+
+install_symlink {
+    name: "mist_audio_effects_config",
+    vendor: true,
+    installed_location: "etc/audio_effects_config.xml",
+    symlink_target: "audio/sku_ravelin/audio_effects_config.xml",
+}
+
+install_symlink {
+    name: "mist_audio_effects_stub_config",
+    vendor: true,
+    installed_location: "etc/audio_effects_config_stub.xml",
+    symlink_target: "audio/sku_ravelin/audio_effects_config_stub.xml",
+}
+
+install_symlink {
+    name: "mist_cnss_board_data",
+    vendor: true,
+    installed_location: "firmware/bdwlan.bin",
+    symlink_target: "/vendor/firmware_mnt/image/adrastea/bdwlan.bin",
+}
+
+install_symlink {
+    name: "mist_cnss_regdb",
+    vendor: true,
+    installed_location: "firmware/regdb.bin",
+    symlink_target: "/vendor/firmware_mnt/image/adrastea/regdb.bin",
+}

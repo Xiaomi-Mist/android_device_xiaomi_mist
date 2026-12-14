@@ -21,3 +21,8 @@ odm.ril.radio.status.sim2    u:object_r:vendor_mist_radio_sim_status_prop:s0 exa
 
 vendor.sys.thermal.data.path    u:object_r:vendor_mist_thermal_data_prop:s0 exact string
 vendor.sys.thermal.bcl.boot_completed    u:object_r:vendor_mist_thermal_data_prop:s0 exact string
+
+ro.vendor.oem.ctacode        u:object_r:vendor_mist_radio_cta_prop:s0 exact string
+persist.vendor.oem.cta_code  u:object_r:vendor_mist_radio_cta_prop:s0 exact string
+ro.vendor.ril.oem.btmac      u:object_r:vendor_mist_cnss_address_prop:s0 exact string
+ro.vendor.ril.oem.wifimac    u:object_r:vendor_mist_cnss_address_prop:s0 exact string

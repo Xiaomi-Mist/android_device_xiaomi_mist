@@ -126,6 +126,9 @@ hal_server_domain(vendor_mist_citsensor, hal_mist_citsensor)
 hal_attribute_service(hal_mist_citsensor, vendor_mist_citsensor_service)
 hal_client_domain(hal_graphics_composer_default, hal_mist_citsensor)
 hal_client_domain(vendor_mist_citsensor, hal_sensors)
+hal_client_domain(vendor_mist_citsensor, hal_graphics_allocator)
+hal_client_domain(vendor_mist_citsensor, hal_graphics_composer)
+get_prop(vendor_mist_citsensor, boot_status_prop)
 binder_call(hal_graphics_composer_default, vendor_mist_citsensor)
 allow vendor_mist_citsensor fwk_sensor_service:service_manager find;
 binder_call(vendor_mist_citsensor, system_server)
@@ -174,3 +177,14 @@ allow vendor_init vendor_mist_thermal_control_sysfs:file setattr;
 
 type vendor_mist_wlan_boot_sysfs, fs_type, sysfs_type;
 allow vendor_init vendor_mist_wlan_boot_sysfs:file { open write };
+
+# The thermal daemon traverses the labeled battery and graphics directories.
+allow mi_thermald { vendor_sysfs_battery_supply vendor_sysfs_graphics }:dir search;
+binder_use(hal_vibrator_default)
+
+vendor_internal_prop(vendor_mist_radio_cta_prop)
+set_prop(rild, vendor_mist_radio_cta_prop)
+
+vendor_internal_prop(vendor_mist_cnss_address_prop)
+set_prop(vendor_wcnss_service, vendor_mist_cnss_address_prop)
+get_prop(rild, vendor_mist_cnss_address_prop)

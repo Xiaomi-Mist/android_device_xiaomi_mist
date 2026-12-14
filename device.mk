@@ -42,6 +42,11 @@ PRODUCT_PACKAGES += \
     mist-load-modules \
     mist-modem-config \
     mist_mixer_paths_ravelin_qrd \
+    mist_pal_resource_config \
+    mist_audio_effects_config \
+    mist_audio_effects_stub_config \
+    mist_cnss_board_data \
+    mist_cnss_regdb \
     mist_wlan_adrastea_config \
     qti-telephony-hidl-wrapper \
     qti-telephony-utils \
