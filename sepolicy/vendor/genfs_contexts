@@ -19,3 +19,5 @@ genfscon sysfs /class/qcom-battery/real_type u:object_r:vendor_mist_battery_auth
 genfscon sysfs /kernel/mi_mempool/pids u:object_r:vendor_mist_mempool_sysfs:s0
 genfscon proc /tmsdev/logger u:object_r:vendor_mist_tms_logger:s0
 genfscon sysfs /devices/virtual/mi_display/disp_feature/disp-DSI-0/panel_info u:object_r:vendor_mist_panel_sysfs:s0
+genfscon sysfs /devices/virtual/mi_display/disp_feature/disp-DSI-0/disp_count u:object_r:vendor_mist_display_count_sysfs:s0
+genfscon sysfs /devices/virtual/mi_display/disp_feature/disp-DSI-1/disp_count u:object_r:vendor_mist_display_count_sysfs:s0

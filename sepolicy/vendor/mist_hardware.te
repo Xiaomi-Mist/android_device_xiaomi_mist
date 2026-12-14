@@ -25,6 +25,8 @@ type vendor_mist_displayfeature_exec, exec_type, vendor_file_type, file_type;
 type vendor_mist_displayfeature_service, hal_service_type, service_manager_type;
 type vendor_mist_displayfeature_vndservice, vndservice_manager_type;
 type vendor_mist_panel_sysfs, fs_type, sysfs_type;
+type vendor_mist_display_count_sysfs, fs_type, sysfs_type;
+type vendor_mist_display_count_file, file_type, data_file_type;
 init_daemon_domain(vendor_mist_displayfeature)
 binder_use(vendor_mist_displayfeature)
 vndbinder_use(vendor_mist_displayfeature)
@@ -32,10 +34,15 @@ get_prop(vendor_mist_displayfeature, vendor_display_prop)
 hal_server_domain(vendor_mist_displayfeature, hal_mist_displayfeature)
 hal_attribute_service(hal_mist_displayfeature, vendor_mist_displayfeature_service)
 allow vendor_mist_displayfeature vendor_mist_display_device:chr_file rw_file_perms;
+allow vendor_init vendor_mist_display_device:chr_file setattr;
 allow vendor_mist_displayfeature vendor_mist_displayfeature_vndservice:service_manager { add find };
 neverallow { domain -vendor_mist_displayfeature } vendor_mist_displayfeature_vndservice:service_manager add;
 allow vendor_mist_displayfeature vendor_mist_panel_sysfs:file r_file_perms;
-allow vendor_mist_displayfeature vendor_display_vendor_data_file:dir search;
+allow vendor_mist_displayfeature vendor_mist_display_count_sysfs:file rw_file_perms;
+allow vendor_init vendor_mist_display_count_sysfs:file setattr;
+allow vendor_mist_displayfeature vendor_display_vendor_data_file:dir { add_name search write };
+type_transition vendor_mist_displayfeature vendor_display_vendor_data_file:file vendor_mist_display_count_file "display_count_data.txt";
+allow vendor_mist_displayfeature vendor_mist_display_count_file:file create_file_perms;
 
 hal_attribute(mist_charge)
 type vendor_mist_charge, domain;

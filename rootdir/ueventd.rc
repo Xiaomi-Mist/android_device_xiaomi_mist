@@ -14,6 +14,13 @@ subsystem mem_buf_vm
     devname uevent_devpath
     dirname /dev/mem_buf_vm
 
+subsystem mi_display
+    devname uevent_devpath
+    dirname /dev/mi_display
+
+/dev/mi_display/disp_feature 0664   system        system
+/sys/devices/virtual/mi_display/disp_feature/disp-DSI-0 panel_info 0660 system system
+
 /dev/kgsl-3d0                0666   system        system
 /dev/membuf                  0664   system        system
 /dev/mem_buf_vm/*            0444   system        system

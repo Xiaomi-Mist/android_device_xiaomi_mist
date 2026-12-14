@@ -28,6 +28,7 @@ on post-fs-data
     mkdir /data/vendor/bluetooth 0770 bluetooth bluetooth
     mkdir /data/vendor/camera 0770 camera camera
     mkdir /data/vendor/display 0770 system graphics
+    restorecon_recursive /data/vendor/display
     mkdir /data/vendor/firmware 0771 system system
     mkdir /data/vendor/location 0770 gps gps
     mkdir /data/vendor/location/mq 0770 gps gps
