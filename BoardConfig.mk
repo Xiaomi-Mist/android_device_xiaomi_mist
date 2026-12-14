@@ -162,6 +162,9 @@ DEVICE_MANIFEST_FILE := \
     $(MIST_VENDOR_MANIFESTS)/memtrack_qti.xml \
     $(MIST_VENDOR_MANIFESTS)/power.xml \
     $(MIST_VENDOR_MANIFESTS)/vendor.qti.hardware.vibrator.service.xml
+ifneq (,$(filter eng userdebug,$(TARGET_BUILD_VARIANT)))
+DEVICE_MANIFEST_FILE += $(MIST_VENDOR_MANIFESTS)/vendor.qti.diag.hal.service.xml
+endif
 ODM_MANIFEST_FILES := vendor/xiaomi/mist/proprietary/odm/etc/vintf/manifest_hcesim_dsds.xml
 TARGET_FS_CONFIG_GEN := $(DEVICE_PATH)/config.fs
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop

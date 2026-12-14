@@ -93,6 +93,7 @@ PRODUCT_COPY_FILES += $(foreach feature,$(MIST_FEATURES), \
 PRODUCT_COPY_FILES += \
     external/wireless-regdb/regulatory.db:$(TARGET_COPY_OUT_VENDOR)/firmware/regulatory.db \
     external/wireless-regdb/regulatory.db.p7s:$(TARGET_COPY_OUT_VENDOR)/firmware/regulatory.db.p7s \
+    vendor/xiaomi/mist/proprietary/vendor/etc/init/hw/init.qcom.usb.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.qcom.usb.rc \
     $(LOCAL_PATH)/rootdir/init.qcom.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.qcom.rc \
     $(LOCAL_PATH)/rootdir/ueventd.rc:$(TARGET_COPY_OUT_VENDOR)/etc/ueventd.rc \
     $(LOCAL_PATH)/rootdir/fstab.qcom:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.qcom \
@@ -113,6 +114,11 @@ MIST_STOCK_INIT_SCRIPTS := \
     vendor.qti.hardware.vibrator.service
 PRODUCT_COPY_FILES += $(foreach script,$(MIST_STOCK_INIT_SCRIPTS), \
     vendor/xiaomi/mist/proprietary/vendor/etc/init/$(script).rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/$(script)_mist.rc)
+
+ifneq (,$(filter eng userdebug,$(TARGET_BUILD_VARIANT)))
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/rootdir/init.mist-diag.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.mist-diag.rc
+endif
 
 # The USB gadget service reads the device compositions from ODM after vendor.
 PRODUCT_COPY_FILES += \

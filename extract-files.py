@@ -53,6 +53,13 @@ blob_fixups = {
         "libui",
         "vendor.qti.hardware.display.config-V1-ndk",
     ),
+    "vendor/lib64/libCB.so": private_library_dependencies(
+        "android.hardware.graphics.allocator-V2-ndk",
+        "libgralloctypes",
+    ),
+    "vendor/lib64/sensors.ssc.so": private_library_dependencies(
+        "android.hardware.graphics.allocator-V2-ndk",
+    ),
     "vendor/lib64/hw/libaudiocorehal.qti.so": private_library_dependencies(
         "android.hardware.audio.core.sounddose-V1-ndk",
         "libaudioserviceexampleimpl",
@@ -222,6 +229,23 @@ blob_fixups = {
     "vendor/etc/init/android.hardware.wifi-service.rc": blob_fixup().regex_replace(
         re.escape("/vendor/bin/hw/android.hardware.wifi-service") + r"(?=\s|$)",
         "/vendor/bin/hw/android.hardware.wifi-service_mist",
+    ),
+    # Use the device model without invoking the stock USB shell domain.
+    "vendor/etc/init/hw/init.qcom.usb.rc": blob_fixup().regex_replace(
+        r"(?m)^    exec u:r:vendor_qti_init_shell:s0(?: - system usb)? -- /vendor/bin/init\.qcom\.usb\.sh$",
+        "    setprop vendor.usb.product_string ${ro.product.model}",
+    ),
+    # The transient LED trigger creates the controls opened once by the vibrator HAL.
+    "vendor/etc/init/vendor.qti.hardware.vibrator.service.rc": blob_fixup().regex_replace(
+        r'(?m)^on late-init\n    write /sys/class/leds/vibrator/trigger "transient"$',
+        """on post-fs-data
+    wait /sys/class/leds/vibrator/trigger 5
+    write /sys/class/leds/vibrator/trigger transient
+    chown system system /sys/class/leds/vibrator/trigger
+    chown system system /sys/class/leds/vibrator/activate
+    chown system system /sys/class/leds/vibrator/brightness
+    chown system system /sys/class/leds/vibrator/duration
+    chown system system /sys/class/leds/vibrator/state""",
     ),
     # Make the stock service UIDs explicit for Android's init verifier.
     "vendor/etc/init/vendor.dpmd.rc": blob_fixup().regex_replace(

@@ -1,0 +1,12 @@
+ro.boottime.init.mount.cache  u:object_r:mist_cache_mount_time_prop:s0  exact string
+service.adb.root              u:object_r:mist_adb_root_prop:s0         exact bool
+ro.adb.secure.recovery        u:object_r:mist_recovery_adb_auth_prop:s0 exact bool
+
+ro.factory_mode               u:object_r:audio_config_prop:s0 exact string
+
+# Legacy accelerator diagnostics queried during stock camera HAL discovery.
+HAIO_AUTO_SHOW_MEM_USE_DURATION_MS      u:object_r:camera_config_prop:s0 exact string
+HAIO_LOG_LEVEL                          u:object_r:camera_config_prop:s0 exact string
+HCOPR_API_DEBUG_LEVEL                   u:object_r:camera_config_prop:s0 exact string
+RUNTIME_OVERRIDE_LOG_LEVEL              u:object_r:camera_config_prop:s0 exact string
+RUNTIME_OVERRIDE_OPENCL_MEM_TYPE        u:object_r:camera_config_prop:s0 exact string

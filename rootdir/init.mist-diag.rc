@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0
+
+# Local Qualcomm diagnostic socket for vendor clients on debug builds.
+service vendor.diag-router /vendor/bin/diag-router
+    class hal
+    user system
+    group system

@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: Apache-2.0
+
+system_internal_prop(mist_cache_mount_time_prop)
+system_restricted_prop(mist_adb_root_prop)
+system_internal_prop(mist_recovery_adb_auth_prop)
+
+# Preserve access to the two properties that have platform prefix labels.
+get_prop(bootstat, mist_cache_mount_time_prop)
+get_prop(dumpstate, mist_cache_mount_time_prop)
+get_prop(system_server, mist_cache_mount_time_prop)
+set_prop(vold, mist_cache_mount_time_prop)
+
+set_prop(adbd, mist_adb_root_prop)
+set_prop(shell, mist_adb_root_prop)
+userdebug_or_eng(`set_prop(adbd_tradeinmode, mist_adb_root_prop)')
+
+recovery_only(`
+  set_prop(recovery, mist_cache_mount_time_prop)
+  userdebug_or_eng(`set_prop(fastbootd, mist_cache_mount_time_prop)')
+  userdebug_or_eng(`set_prop(recovery, mist_adb_root_prop)')
+
+  # Enable ADB writes this property after a local menu selection.
+  # adbd evaluates it only when its debug or bootloader check passes.
+  set_prop(recovery, mist_recovery_adb_auth_prop)
+  get_prop(adbd, mist_recovery_adb_auth_prop)
+
+  get_prop(recovery, aac_drc_prop)
+  get_prop(recovery, adaptive_haptics_prop)
+')

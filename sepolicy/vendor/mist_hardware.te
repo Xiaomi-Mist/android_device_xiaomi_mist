@@ -5,6 +5,7 @@ type vendor_mist_display_device, dev_type;
 type vendor_mist_fingerprint_device, dev_type;
 
 allow hal_fingerprint_default vendor_mist_fingerprint_device:chr_file rw_file_perms;
+allow hal_fingerprint_default vendor_dmabuf_qseecom_heap_device:chr_file r_file_perms;
 allow hal_fingerprint_default vendor_dmabuf_qseecom_ta_heap_device:chr_file r_file_perms;
 
 hal_attribute(mist_touchfeature)
@@ -44,6 +45,20 @@ allow vendor_mist_displayfeature vendor_display_vendor_data_file:dir { add_name 
 type_transition vendor_mist_displayfeature vendor_display_vendor_data_file:file vendor_mist_display_count_file "display_count_data.txt";
 allow vendor_mist_displayfeature vendor_mist_display_count_file:file create_file_perms;
 
+# The Xiaomi STC plugin runs in composer and publishes on vndbinder.
+type vendor_mist_stc_service, vndservice_manager_type;
+add_service(hal_graphics_composer_default, vendor_mist_stc_service)
+allow vendor_mist_displayfeature { vendor_mist_stc_service vendor_qdisplay_service }:service_manager find;
+hal_client_domain(hal_graphics_composer_default, hal_mist_displayfeature)
+hal_client_domain(vendor_mist_displayfeature, hal_graphics_composer)
+hal_client_domain(vendor_mist_displayfeature, vendor_hal_display_color)
+binder_call(hal_graphics_composer_default, vendor_mist_displayfeature)
+binder_call(vendor_mist_displayfeature, hal_graphics_composer_default)
+allow hal_graphics_composer_default vendor_mist_display_device:chr_file { ioctl open read };
+allow hal_graphics_composer_default vendor_mist_panel_sysfs:file r_file_perms;
+allow vendor_mist_displayfeature mnt_vendor_file:dir search;
+r_dir_file(vendor_mist_displayfeature, vendor_persist_display_file)
+
 hal_attribute(mist_charge)
 type vendor_mist_charge, domain;
 type vendor_mist_charge_exec, exec_type, vendor_file_type, file_type;
@@ -73,6 +88,11 @@ binder_call(vendor_mist_citsensor, system_server)
 
 allow hal_graphics_composer_default self:qipcrtr_socket create_socket_perms;
 allowxperm hal_graphics_composer_default self:qipcrtr_socket ioctl { 0xc300-0xc305 };
+
+vendor_internal_prop(vendor_mist_camera_hal_prop)
+set_prop(hal_camera_default, vendor_mist_camera_hal_prop)
+get_prop(hal_camera_default, camera_config_prop)
+allow hal_camera_default mnt_vendor_file:dir search;
 allow hal_camera_default self:qipcrtr_socket create_socket_perms;
 allowxperm hal_camera_default self:qipcrtr_socket ioctl { 0xc300-0xc305 };
 get_prop(hal_health_default, vendor_soc_name_prop)

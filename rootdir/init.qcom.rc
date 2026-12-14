@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
+import /vendor/etc/init/hw/init.qcom.usb.rc
+
 on early-init
     write /proc/sys/kernel/firmware_config/force_sysfs_fallback 1
 

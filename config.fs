@@ -9,6 +9,12 @@ value: 2907
 [AID_VENDOR_SSGTZD]
 value: 2912
 
+[vendor/bin/loc_launcher]
+mode: 0755
+user: AID_GPS
+group: AID_GPS
+caps: 0xc0
+
 [vendor/bin/pd-mapper]
 mode: 0755
 user: AID_SYSTEM

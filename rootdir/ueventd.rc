@@ -9,6 +9,10 @@ firmware_directories /vendor/firmware_mnt/image/
 /dev/smcinvoke               0660   system        drmrpc
 /dev/qsee_ipc_irq_spss       0660   system        drmrpc
 
+# Match the stock UFS BSG node ownership for the RPMB listener.
+/dev/0:0:0:49476             0600   system        system
+/dev/0:0:0:4                 0600   system        root
+
 # The stock graphics stack uses KGSL, Qualcomm DMA heaps and the display rotator.
 subsystem mem_buf_vm
     devname uevent_devpath
@@ -33,6 +37,14 @@ subsystem mi_display
 /dev/v4l-subdev*             0660   system        camera
 /dev/msm_camera/*            0660   system        camera
 
+# Peripheral Manager opens the remoteproc node to vote for modem power.
+/dev/remoteproc*             0640   system        system
+/dev/subsys_*                0640   system        system
+/dev/ipa                     0660   radio         radio
+/dev/ipa_lnx_stats_ioctl     0640   radio         radio
+/dev/ipaNatTable             0660   radio         radio
+/dev/ipa_events              0660   radio         radio
+
 # FastRPC permissions used by the stock audio and DSP services.
 /dev/adsprpc-smd             0664   system        system
 /dev/fastrpc-adsp            0664   system        system
@@ -43,10 +55,15 @@ subsystem mi_display
 /dev/fastrpc-cdsp-secure     0644   system        system
 /dev/fastrpc-sdsp-secure     0644   system        system
 
-# Stock Qualcomm audio GPR and Bluetooth transport nodes.
+# Stock Qualcomm audio shared memory and GPR nodes.
+/dev/msm_audio_ion           0660   system        audio
 /dev/aud_pasthru_adsp        0660   system        audio
+
+# Bluetooth UART and Wi-Fi control nodes.
+/dev/ttyHS0                  0660   bluetooth     net_bt
 /dev/btpower                 0660   bluetooth     system
 /dev/btfmcodec_dev           0660   bluetooth     system
+/dev/wlan                    0660   wifi          wifi
 
 /dev/tms_nfc                 0660   nfc           nfc
 /dev/xiaomi-fp               0660   system        system

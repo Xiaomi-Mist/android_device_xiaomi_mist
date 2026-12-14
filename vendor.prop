@@ -9,6 +9,22 @@ vendor.gralloc.enable_snapalloc=1
 vendor.gatekeeper.is_security_level_spu=0
 vendor.keymint.retry_timer=5
 
+# SoC 568 selects the Ravelin codec tables in init.qti.media.sh.
+vendor.media.target_variant=_ravelin
+ro.media.xml_variant.codecs=_ravelin
+ro.media.xml_variant.codecs_performance=_ravelin
+
+# The Qualcomm gadget HAL reads the vendor controller and FunctionFS settings.
+vendor.usb.controller=a600000.dwc3
+vendor.usb.use_ffs_mtp=1
+vendor.usb.use_gadget_hal=1
+vendor.usb.rndis.func.name=gsi
+vendor.usb.rmnet.func.name=gsi
+vendor.usb.rmnet.inst.name=rmnet
+vendor.usb.dpl.inst.name=dpl
+vendor.usb.qdss.inst.name=qdss_sw
+vendor.usb.diag.func.name=ffs
+
 # The stock radio stack exposes two SIM slots on the global model.
 persist.radio.multisim.config=dsds
 
