@@ -42,6 +42,7 @@ blob_fixups = {
     .clear_symbol_version("AHardwareBuffer_release")
     .clear_symbol_version("AHardwareBuffer_unlock"),
     (
+        "vendor/lib64/libdpps.so",
         "vendor/lib64/libmifpext_fod.so",
         "vendor/lib64/libsensorndkbridge_mist.so",
     ): private_library_dependencies("android.frameworks.sensorservice-V1-ndk"),
@@ -167,6 +168,7 @@ blob_fixups = {
         "vendor/lib64/libgralloc.qti.so",
         "vendor/lib64/libgralloccore.so",
         "vendor/lib64/libqdMetaData.so",
+        "vendor/lib64/libqdutils.so",
     ): private_library_dependencies("libgralloctypes"),
     "vendor/lib64/libgui_mist.so": private_library_dependencies(
         "android.hardware.graphics.common-V5-ndk",
