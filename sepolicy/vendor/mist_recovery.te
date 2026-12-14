@@ -12,7 +12,7 @@ recovery_only(`
   # The UI traverses the labeled power-supply directory to read capacity.
   allow recovery sysfs_batteryinfo:dir search;
 
-  # Qualcomm's recovery health service reads the SoC name before checking battery support.
+  # The Qualcomm recovery health service reads the SoC name before checking battery support.
   get_prop(hal_health_default, vendor_soc_name_prop)
 
   # ueventd restores normal scheduling priority after launching in recovery.
