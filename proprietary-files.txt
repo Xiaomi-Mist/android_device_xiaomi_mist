@@ -404,7 +404,7 @@ vendor/lib64/libmisight.so
 vendor/lib64/libmmcamera_mfnr.so
 vendor/lib64/libmorpho_HdrChecker.so
 vendor/lib64/libmpbase.so
-vendor/lib64/libnbaio_mono.so
+vendor/lib64/libnbaio_mono.so;EXTRACT_ONLY
 vendor/lib64/libnetfilter_conntrack.so
 vendor/lib64/libnfnetlink.so
 vendor/lib64/libnicm.so
