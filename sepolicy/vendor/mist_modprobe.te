@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0
+
+allow vendor_modprobe block_device:dir search;
+# cfg80211 creates a keyring and loads its in-kernel regulatory certificates.
+allow vendor_modprobe self:key write;
+allow vendor_modprobe kernel:key search;
+allow kernel vendor_modprobe:key search;
+# The kernel RFCOMM worker binds Bluetooth's reserved L2CAP port.
+allow kernel self:capability net_bind_service;

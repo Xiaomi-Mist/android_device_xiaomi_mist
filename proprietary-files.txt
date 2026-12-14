@@ -233,6 +233,8 @@ vendor/lib64/camera/fdconfigvideo.bin
 vendor/lib64/camera/fdconfigvideolite.bin
 vendor/lib64/camx.device-impl.so
 vendor/lib64/camx.provider-impl.so
+vendor/lib64/com.qti.settings.clarence.so
+vendor/lib64/com.qti.settings.netrani.so
 vendor/lib64/com.qti.stats.common.so
 vendor/lib64/com.qualcomm.qti.dpm.api@1.0.so
 vendor/lib64/egl/eglSubDriverAndroid.so
@@ -285,6 +287,7 @@ vendor/lib64/lib-rtpcore.so
 vendor/lib64/lib-rtpsl.so
 vendor/lib64/libATFWD.so
 vendor/lib64/libFaceUnlock.so
+vendor/lib64/libGPQTEEC_vendor.so
 vendor/lib64/libGPTEE_vendor.so
 vendor/lib64/libGPreqcancel.so
 vendor/lib64/libGPreqcancel_svc.so
@@ -293,12 +296,15 @@ vendor/lib64/libMiPhotoFilter.so
 vendor/lib64/libOpenCL.so
 vendor/lib64/libQSEEComAPI.so
 vendor/lib64/libQTEEConnector_listener.so|041952f93b2c31d96537811f595e18a49e2e64b5
+vendor/lib64/libQTEEConnector_vendor.so
 vendor/lib64/libadsp_default_listener.so
 vendor/lib64/libadsprpc.so
 vendor/lib64/libQtiRilLoadable.so
 vendor/lib64/libSNPE.so
 vendor/lib64/libadreno_utils.so
+vendor/lib64/libagm.so
 vendor/lib64/libagmclient.so
+vendor/lib64/libagmipcservice.so
 vendor/lib64/libanc_night.so
 vendor/lib64/libanc_single_rt_bokeh.so
 vendor/lib64/libar-acdb.so
@@ -306,7 +312,9 @@ vendor/lib64/libar-gpr.so
 vendor/lib64/libar-gsl.so
 vendor/lib64/libar-pal.so
 vendor/lib64/libarcsoft_beautyshot.so
+vendor/lib64/libats.so
 vendor/lib64/libaudio_aidl_conversion_common_ndk.so:vendor/lib64/libaudio_aidl_conversion_common_ndk_mist.so;FIX_SONAME
+vendor/lib64/libaudio_log_utils.so
 vendor/lib64/libaudiocloudctrl.so
 vendor/lib64/libaudioplatformconverter.qti.so
 vendor/lib64/libaudioserviceexampleimpl.so:vendor/lib64/libaudioserviceexampleimpl_mist.so;FIX_SONAME
@@ -321,6 +329,7 @@ vendor/lib64/libbtnv.so
 vendor/lib64/libc++_shared.so
 vendor/lib64/libcamera2ndk_vendor.so:vendor/lib64/libcamera2ndk_vendor_mist.so;FIX_SONAME
 vendor/lib64/libcamxcommonutils.so
+vendor/lib64/libcamxexternalformatutils.so
 vendor/lib64/libcamxfacialfeatures.so
 vendor/lib64/libcamxfdalgo.so
 vendor/lib64/libcamxfdengine.so
@@ -395,6 +404,7 @@ vendor/lib64/liblx-ar_util.so
 vendor/lib64/liblx-osal.so
 vendor/lib64/libmapperutils.so
 vendor/lib64/libmdmdetect.so
+vendor/lib64/libmemutils.so
 vendor/lib64/libmi-stc-HW-modulate.so
 vendor/lib64/libmiBrightness.so
 vendor/lib64/libmiSensorCtrl.so
@@ -442,6 +452,12 @@ vendor/lib64/libqcc_file_agent.so
 vendor/lib64/libqcc_sdk.so
 vendor/lib64/libqcci_legacy.so
 vendor/lib64/libqcmaputils.so
+vendor/lib64/libqcodec2_base.so
+vendor/lib64/libqcodec2_basecodec.so
+vendor/lib64/libqcodec2_core.so
+vendor/lib64/libqcodec2_hooks.so
+vendor/lib64/libqcodec2_platform.so
+vendor/lib64/libqcodec2_utils.so
 vendor/lib64/libqcrilNr.so
 vendor/lib64/libqcrilNrFramework.so
 vendor/lib64/libqcrilNrLogger.so
@@ -462,6 +478,7 @@ vendor/lib64/libqmi_encdec.so
 vendor/lib64/libqmi_legacy.so
 vendor/lib64/libqmiservices.so
 vendor/lib64/libqrtr.so
+vendor/lib64/libqrtrclient.so
 vendor/lib64/libqservice.so
 vendor/lib64/libqspm-mem-utils-vendor.so
 vendor/lib64/libqti-perfd-client.so
@@ -513,6 +530,7 @@ vendor/lib64/libtms_seimpl_tee.so
 vendor/lib64/libtruetone.so
 vendor/lib64/libui.so:vendor/lib64/libui_mist.so;FIX_SONAME
 vendor/lib64/libvideomode.so
+vendor/lib64/libvideotxr.so
 vendor/lib64/libvmmem.so
 vendor/lib64/libwifi-hal.so
 vendor/lib64/libwifiobserver.so
@@ -543,6 +561,7 @@ vendor/lib64/qcrilNr_aidl_UimService.so
 vendor/lib64/qcrilNr_aidl_common.so
 vendor/lib64/qcrild_libqcrilnr.so
 vendor/lib64/qcrild_libqcrilnrutils.so
+vendor/lib64/qti.video.utils.videobufferlayout.so
 vendor/lib64/qtiPeripheralMgr.so
 vendor/lib64/qtiril-utils.so
 vendor/lib64/qtiwakelock.so
@@ -1416,6 +1435,9 @@ vendor/etc/seccomp_policy/c2audio.vendor.ext-arm.policy
 vendor/etc/seccomp_policy/c2audio.vendor.ext-arm64.policy
 vendor/etc/seccomp_policy/codec2.vendor.base-arm64.policy
 vendor/etc/seccomp_policy/codec2.vendor.ext-arm64.policy
+vendor/etc/seccomp_policy/imsrtp.policy
+vendor/etc/seccomp_policy/qcrilnr@2.0.policy
+vendor/etc/seccomp_policy/qspm.policy
 vendor/etc/sensors/config/parrot_aod.json
 vendor/etc/sensors/config/parrot_default_sensors.json
 vendor/etc/sensors/config/parrot_dynamic_sensors.json

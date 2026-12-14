@@ -24,6 +24,8 @@ type vendor_mist_displayfeature_exec, exec_type, vendor_file_type, file_type;
 type vendor_mist_displayfeature_service, hal_service_type, service_manager_type;
 init_daemon_domain(vendor_mist_displayfeature)
 binder_use(vendor_mist_displayfeature)
+vndbinder_use(vendor_mist_displayfeature)
+get_prop(vendor_mist_displayfeature, vendor_display_prop)
 hal_server_domain(vendor_mist_displayfeature, hal_mist_displayfeature)
 hal_attribute_service(hal_mist_displayfeature, vendor_mist_displayfeature_service)
 allow vendor_mist_displayfeature vendor_mist_display_device:chr_file rw_file_perms;
@@ -44,8 +46,23 @@ type vendor_mist_citsensor_exec, exec_type, vendor_file_type, file_type;
 type vendor_mist_citsensor_service, hal_service_type, service_manager_type;
 init_daemon_domain(vendor_mist_citsensor)
 binder_use(vendor_mist_citsensor)
+get_prop(vendor_mist_citsensor, vendor_sensors_prop)
+allow vendor_mist_citsensor self:qipcrtr_socket create_socket_perms;
+allowxperm vendor_mist_citsensor self:qipcrtr_socket ioctl { 0xc300-0xc305 };
 hal_server_domain(vendor_mist_citsensor, hal_mist_citsensor)
 hal_attribute_service(hal_mist_citsensor, vendor_mist_citsensor_service)
 hal_client_domain(hal_graphics_composer_default, hal_mist_citsensor)
 hal_client_domain(vendor_mist_citsensor, hal_sensors)
 binder_call(hal_graphics_composer_default, vendor_mist_citsensor)
+
+allow hal_graphics_composer_default self:qipcrtr_socket create_socket_perms;
+allowxperm hal_graphics_composer_default self:qipcrtr_socket ioctl { 0xc300-0xc305 };
+allow hal_camera_default self:qipcrtr_socket create_socket_perms;
+allowxperm hal_camera_default self:qipcrtr_socket ioctl { 0xc300-0xc305 };
+get_prop(hal_health_default, vendor_soc_name_prop)
+
+type vendor_mist_mempool_sysfs, fs_type, sysfs_type;
+allow init vendor_mist_mempool_sysfs:file { getattr open write };
+
+type vendor_mist_tms_logger, fs_type, proc_type;
+allow hal_nfc_default vendor_mist_tms_logger:file r_file_perms;

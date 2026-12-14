@@ -12,6 +12,7 @@ on fs
 
 on post-fs
     exec u:r:vendor_modprobe:s0 -- /vendor/bin/mist-load-modules
+    start vendor.pd_mapper
     # Start the DSPs after their modules and firmware mounts are available.
     write /sys/kernel/boot_adsp/boot 1
     write /sys/kernel/boot_cdsp/boot 1
@@ -38,3 +39,14 @@ on post-fs-data
     mkdir /data/vendor/sensors 0770 system system
     mkdir /data/vendor/thermal 0771 root system
     mkdir /data/vendor/thermal/config 0771 root system
+
+service vendor.pd_mapper /vendor/bin/pd-mapper
+    class core
+    user system
+    group system
+
+service vendor.per_mgr /vendor/bin/pm-service
+    class core
+    user system
+    group system
+    ioprio rt 4

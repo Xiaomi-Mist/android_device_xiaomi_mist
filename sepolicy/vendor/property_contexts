@@ -1,3 +1,5 @@
 persist.vendor.sys.fp.expolevel              u:object_r:vendor_mist_fingerprint_prop:s0 exact string
 persist.vendor.sys.fp.fod.location.X_Y       u:object_r:vendor_mist_fingerprint_prop:s0 exact string
 persist.vendor.sys.fp.fod.size.width_height  u:object_r:vendor_mist_fingerprint_prop:s0 exact string
+persist.vendor.sys.fp.vendor                u:object_r:vendor_mist_fingerprint_prop:s0 exact string
+vendor.fps_hal.restartimes                   u:object_r:vendor_mist_fingerprint_prop:s0 exact string
