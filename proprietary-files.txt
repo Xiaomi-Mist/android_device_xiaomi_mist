@@ -286,6 +286,7 @@ vendor/lib64/lib-rtpsl.so
 vendor/lib64/libATFWD.so
 vendor/lib64/libFaceUnlock.so
 vendor/lib64/libGPTEE_vendor.so
+vendor/lib64/libGPreqcancel.so
 vendor/lib64/libGPreqcancel_svc.so
 vendor/lib64/libMiDispDevManager.so
 vendor/lib64/libMiPhotoFilter.so
@@ -344,6 +345,7 @@ vendor/lib64/libdisplayfeatureservice.so
 vendor/lib64/libdither.so
 vendor/lib64/libdmabufheap.so:vendor/lib64/libdmabufheap_mist.so;FIX_SONAME
 vendor/lib64/libdrmfs.so
+vendor/lib64/libdrmtime.so
 vendor/lib64/libdrmutils.so
 vendor/lib64/libdsi_netctrl.so
 vendor/lib64/libdsutils.so
@@ -448,6 +450,8 @@ vendor/lib64/libqcrilNrVoiceModule.so
 vendor/lib64/libqdMetaData.so
 vendor/lib64/libqdi.so
 vendor/lib64/libqmi.so
+vendor/lib64/libops.so
+vendor/lib64/libqisl.so
 vendor/lib64/libqmi_cci.so
 vendor/lib64/libqmi_client_helper.so
 vendor/lib64/libqmi_client_qmux.so
@@ -472,6 +476,7 @@ vendor/lib64/librcc.so
 vendor/lib64/libril-db.so
 vendor/lib64/libril-legacy.so
 vendor/lib64/librilqmimiscservices.so
+vendor/lib64/librpmb.so
 vendor/lib64/libscveCommon.so
 vendor/lib64/libscveCommon_stub.so
 vendor/lib64/libscveObjectSegmentation.so
@@ -490,8 +495,10 @@ vendor/lib64/libshsc.so
 vendor/lib64/libsnapdragoncolor-manager.so
 vendor/lib64/libsnsapi.so
 vendor/lib64/libsoc_helper.so
+vendor/lib64/libspl.so
 vendor/lib64/libsre.so
 vendor/lib64/libssc.so
+vendor/lib64/libssd.so
 vendor/lib64/libsynx.so
 vendor/lib64/libsys_info_cache.so
 vendor/lib64/libsystem_health_mon2.so

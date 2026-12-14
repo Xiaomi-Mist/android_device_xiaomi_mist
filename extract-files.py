@@ -84,6 +84,9 @@ blob_fixups = {
     "vendor/lib64/hw/libqtigatekeeper.so": private_library_dependencies(
         "android.hardware.gatekeeper-V1-ndk",
     ),
+    "vendor/lib64/libops.so": private_library_dependencies(
+        "vendor.qti.hardware.display.config-V7-ndk",
+    ),
     "vendor/lib64/hw/vulkan.adreno.so": private_library_dependencies(
         "android.hardware.graphics.allocator-V2-ndk",
     ),
