@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: Apache-2.0
+
+# This script is installed only with the debug product package.
+on early-init
+    write /dev/kmsg "<6>mist-boot-log: early-init"
+
+on init
+    restorecon /metadata
+    mkdir /metadata/mist-logs 0700 root root
+    restorecon /metadata/mist-logs
+    start mist_boot_log
+
+# Retry once after the filesystem triggers if /metadata was unavailable earlier.
+on post-fs
+    write /dev/kmsg "<6>mist-boot-log: post-fs"
+    mkdir /metadata/mist-logs 0700 root root
+    restorecon /metadata/mist-logs
+    start mist_boot_log
+
+on late-fs
+    write /dev/kmsg "<6>mist-boot-log: late-fs"
+
+on post-fs-data
+    write /dev/kmsg "<6>mist-boot-log: post-fs-data"
+
+on zygote-start
+    write /dev/kmsg "<6>mist-boot-log: zygote-start"
+
+on boot
+    write /dev/kmsg "<6>mist-boot-log: boot"
+
+on property:init.svc.vendor.keymint-qti=*
+    write /dev/kmsg "<6>mist-boot-log: KeyMint ${init.svc.vendor.keymint-qti}"
+
+on property:init.svc.vendor.qti.hardware.display.composer=*
+    write /dev/kmsg "<6>mist-boot-log: composer ${init.svc.vendor.qti.hardware.display.composer}"
+
+service mist_boot_log /system_ext/bin/mist_boot_log
+    class core
+    user root
+    group root log
+    capabilities SYSLOG
+    disabled
+    oneshot

@@ -1,0 +1,2 @@
+/system_ext/bin/mist_boot_log    u:object_r:mist_boot_log_exec:s0
+/metadata/mist-logs(/.*)?       u:object_r:mist_boot_log_file:s0

@@ -19,6 +19,13 @@ sh_binary {
     vendor: true,
 }
 
+sh_binary {
+    name: "mist_boot_log",
+    src: "rootdir/mist_boot_log.sh",
+    init_rc: ["rootdir/init.mist_boot_log.rc"],
+    system_ext_specific: true,
+}
+
 install_symlink {
     name: "firmware_wlanmdsp.otaupdate_symlink",
     vendor: true,

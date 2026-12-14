@@ -14,6 +14,7 @@ PRODUCT_MAX_PAGE_SIZE_SUPPORTED := 4096
 TARGET_USES_VULKAN := true
 
 PRODUCT_SOONG_NAMESPACES += hardware/qcom-caf/bootctrl
+PRODUCT_PACKAGES_DEBUG += mist_boot_log
 
 PRODUCT_PACKAGES += \
     MistFrameworkOverlay \

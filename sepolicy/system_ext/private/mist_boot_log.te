@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: Apache-2.0
+
+type mist_boot_log, domain, coredomain;
+type mist_boot_log_exec, system_file_type, exec_type, file_type;
+type mist_boot_log_file, file_type;
+
+userdebug_or_eng(`
+  init_daemon_domain(mist_boot_log)
+
+  allow init metadata_file:dir { add_name write };
+  allow init mist_boot_log_file:dir create_dir_perms;
+  allow mist_boot_log metadata_file:dir search;
+  allow mist_boot_log mist_boot_log_file:dir create_dir_perms;
+  allow mist_boot_log mist_boot_log_file:file create_file_perms;
+  allow mist_boot_log { shell_exec toolbox_exec }:file rx_file_perms;
+  allow mist_boot_log { proc_mounts proc_uptime }:file r_file_perms;
+  allow mist_boot_log self:global_capability2_class_set syslog;
+  allow mist_boot_log kernel:system syslog_read;
+  read_logd(mist_boot_log)
+
+  get_prop(mist_boot_log, boottime_prop)
+  get_prop(mist_boot_log, boottime_public_prop)
+  get_prop(mist_boot_log, bootanim_system_prop)
+  get_prop(mist_boot_log, boot_status_prop)
+  get_prop(mist_boot_log, logd_prop)
+
+  recovery_only(`
+    allow recovery metadata_file:dir search;
+    r_dir_file(recovery, mist_boot_log_file)
+  ')
+')
