@@ -48,6 +48,7 @@ blob_fixups = {
     "odm/bin/hw/vendor.xiaomi.sensor.citsensorservice.aidl": private_library_dependencies(
         "android.frameworks.sensorservice-V1-ndk",
         "android.hardware.graphics.allocator-V2-ndk",
+        "android.hardware.graphics.common-V5-ndk",
         "libui",
         "vendor.qti.hardware.display.config-V1-ndk",
     ),
@@ -107,11 +108,22 @@ blob_fixups = {
         "vendor/lib64/hw/mapper.qti.so",
         "vendor/lib64/libgrallocutils.so",
         "vendor/lib64/libmapperutils.so",
-        "vendor/lib64/libui_mist.so",
     ): private_library_dependencies(
         "android.hardware.graphics.allocator-V2-ndk",
         "libgralloctypes",
     ),
+    "vendor/lib64/libui_mist.so": private_library_dependencies(
+        "android.hardware.graphics.allocator-V2-ndk",
+        "android.hardware.graphics.common-V5-ndk",
+        "libgralloctypes",
+    ),
+    (
+        "vendor/lib64/android.hardware.camera.device-V1-ndk_mist.so",
+        "vendor/lib64/android.hardware.graphics.allocator-V2-ndk_mist.so",
+        "vendor/lib64/android.hardware.graphics.composer3-V3-ndk_mist.so",
+        "vendor/lib64/libgralloctypes_mist.so",
+        "vendor/lib64/libqcodec2_core.so",
+    ): private_library_dependencies("android.hardware.graphics.common-V5-ndk"),
     "vendor/lib64/camera/components/com.qti.node.dewarp.so": private_library_dependencies(
         "android.hardware.graphics.allocator-V2-ndk",
         "libgralloctypes",
@@ -157,6 +169,7 @@ blob_fixups = {
         "vendor/lib64/libqdMetaData.so",
     ): private_library_dependencies("libgralloctypes"),
     "vendor/lib64/libgui_mist.so": private_library_dependencies(
+        "android.hardware.graphics.common-V5-ndk",
         "libgralloctypes",
         "libui",
     ),

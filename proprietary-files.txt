@@ -94,6 +94,7 @@ vendor/lib64/android.hardware.camera.device-V1-ndk.so:vendor/lib64/android.hardw
 vendor/lib64/android.hardware.camera.provider-V1-ndk.so:vendor/lib64/android.hardware.camera.provider-V1-ndk_mist.so;FIX_SONAME
 vendor/lib64/android.hardware.gatekeeper-V1-ndk.so:vendor/lib64/android.hardware.gatekeeper-V1-ndk_mist.so;FIX_SONAME
 vendor/lib64/android.hardware.graphics.allocator-V2-ndk.so:vendor/lib64/android.hardware.graphics.allocator-V2-ndk_mist.so;FIX_SONAME
+vendor/lib64/android.hardware.graphics.common-V5-ndk.so:vendor/lib64/android.hardware.graphics.common-V5-ndk_mist.so;FIX_SONAME
 vendor/lib64/android.hardware.graphics.composer3-V3-ndk.so:vendor/lib64/android.hardware.graphics.composer3-V3-ndk_mist.so;FIX_SONAME
 vendor/lib64/android.media.audio.common.types-V2-ndk.so:vendor/lib64/android.media.audio.common.types-V2-ndk_mist.so;FIX_SONAME
 vendor/lib64/camera/com.qti.ois.bu63169gwz.so
