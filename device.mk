@@ -110,7 +110,8 @@ PRODUCT_COPY_FILES += $(foreach script,$(MIST_STOCK_INIT_SCRIPTS), \
 PRODUCT_COPY_FILES += \
     vendor/xiaomi/mist/proprietary/vendor/etc/usb_compositions.conf:$(TARGET_COPY_OUT_ODM)/etc/usb_compositions.conf
 
-# The boot ramdisk supplies touch drivers. Recovery must carry their firmware.
+# First-stage init loads the touch drivers before ueventd starts. Put their
+# firmware in the kernel's direct firmware search path in the recovery ramdisk.
 MIST_RECOVERY_TOUCH_FIRMWARE := \
     focaltech_ts_fw_sanxing.bin \
     focaltech_ts_fw_sanxing1.bin \
@@ -120,6 +121,6 @@ MIST_RECOVERY_TOUCH_FIRMWARE := \
     goodix_cfg_group.bin \
     goodix_firmware.bin
 PRODUCT_COPY_FILES += $(foreach firmware,$(MIST_RECOVERY_TOUCH_FIRMWARE), \
-    vendor/xiaomi/mist/proprietary/vendor/firmware/$(firmware):$(TARGET_COPY_OUT_RECOVERY)/root/system/etc/firmware/$(firmware))
+    vendor/xiaomi/mist/proprietary/vendor/firmware/$(firmware):$(TARGET_COPY_OUT_RECOVERY)/root/lib/firmware/$(firmware))
 
 $(call inherit-product, vendor/xiaomi/mist/mist-vendor.mk)
