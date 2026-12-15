@@ -1957,5 +1957,11 @@ vendor/lib64/rfs/dsp/libmctfengine_skel.so
 vendor/lib64/rfs/dsp/libsw2dlut_dsp_skel.so
 vendor/lib64/vendor.qti.hardware.mwqemadapteraidlservice-V1-ndk.so
 
+# Qualcomm CA certificate service
+vendor/app/CACertService/CACertService.apk;REQUIRED=libjnihelper
+vendor/etc/sysconfig/cacert-oem-defined-uids.xml
+vendor/etc/vintf/manifest/cacert-saidl.xml
+vendor/lib64/libjnihelper.so
+
 # HyperOS 3 call audio bridge
 system_ext/app/QtiTelephonyService/QtiTelephonyService.apk;REQUIRED=qti-telephony-hidl-wrapper|ad2570452f66f8ece65544db77d2f697293645c4
