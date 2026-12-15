@@ -45,3 +45,5 @@
 
 /data/vendor/face(/.*)? u:object_r:face_vendor_data_file:s0
 /bt_firmware -l u:object_r:bt_firmware_file:s0
+
+/vendor/bin/mist_display_param_init    u:object_r:vendor_mist_display_param_init_exec:s0

@@ -88,3 +88,19 @@ install_symlink {
     installed_location: "firmware/regdb.bin",
     symlink_target: "/vendor/firmware_mnt/image/adrastea/regdb.bin",
 }
+
+java_library {
+    name: "mist-fingerprint-lifecycle",
+    srcs: ["fingerprint/MistFingerprintLifecycle.java"],
+    libs: ["services"],
+    installable: true,
+    system_ext_specific: true,
+}
+
+cc_binary {
+    name: "mist_display_param_init",
+    srcs: ["rootdir/mist_display_param_init.cpp"],
+    shared_libs: ["libbase", "liblog"],
+    init_rc: ["rootdir/init.mist-display-param.rc"],
+    vendor: true,
+}

@@ -7,6 +7,21 @@ firmware is the verified HyperOS 4 full OTA
 Use `lineage-mist.xml` as a local manifest to obtain the three mist trees.
 Extract the OTA's logical filesystems and stage the pinned QTEEConnector
 listener below, then pass the stock dump to `device/xiaomi/mist/extract-files.py`.
+Then extract the pinned call-audio bridge from the HyperOS 3 dump:
+```sh
+device/xiaomi/mist/extract-files.py --no-cleanup --skip-firmware \
+    --section 'HyperOS 3 call audio bridge' /path/to/HyperOS3/filesystems
+```
+The bridge is the only HyperOS 3 input in this batch. It uses the Qualcomm
+radio audio interface declared by Mist's HyperOS 4 modem configuration.
+The camera plug-ins, remote filesystem service, audio calibration and IMS
+APK come from HyperOS 4.
+
+The display and fingerprint integration and the original IMS adaptation
+come from the Mist LineageOS 23.2 device tree at
+`43a9a7c5818154903667384b725fc2cfcd67f8f3`. Extraction applies the IMS
+adaptation to the verified HyperOS 4 APK and checks all four call sites.
+
 Follow the kernel repository's instructions to stage the stock kernel and
 matching module set before building.
 

@@ -30,3 +30,4 @@ ro.vendor.ril.oem.wifimac    u:object_r:vendor_mist_cnss_address_prop:s0 exact s
 persist.vendor.sensors.used.framebuffer    u:object_r:vendor_mist_sensor_framebuffer_prop:s0 exact bool
 
 vendor.camera.vm.status u:object_r:vendor_mist_camera_hal_prop:s0 exact string
+vendor.audio.voice.receiver.status    u:object_r:vendor_mist_audio_receiver_prop:s0 exact enum on off

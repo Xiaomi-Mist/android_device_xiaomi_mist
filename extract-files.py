@@ -11,6 +11,8 @@ from extract_utils.fixups_blob import blob_fixup
 from extract_utils.fixups_lib import lib_fixups
 from extract_utils.main import ExtractUtils, ExtractUtilsModule
 
+from ims_compat import patch_ims_apk
+
 
 def odm_xml_parser(library, partition):
     return f"{library}_odm" if partition == "odm" else library
@@ -25,7 +27,18 @@ def private_library_dependencies(*libraries):
 
 # Keep the stock and platform versions at separate vendor install paths.
 # Retarget ELF dependencies, init service paths, and dynamically loaded effects.
+def fix_ims_apk(_context, _file, file_path, *, tmp_dir=None):
+    patch_ims_apk(Path(file_path))
+
+
 blob_fixups = {
+    "system_ext/priv-app/ims/ims.apk": blob_fixup().call(fix_ims_apk, need_tmp_dir=False),
+    # The optional MIUI camera VM tuning script has no Lineage init domain.
+    "vendor/etc/init/vendor.qti.camera.provider-service_64.rc": blob_fixup().regex_replace(
+        r"(?m)^on property:vendor\.camera\.vm\.status=\*\n"
+        r"    exec u:r:vendor_qti_init_shell:s0 -- /vendor/bin/init\.qti\.cam\.perfopt\.sh\n",
+        "",
+    ),
     "vendor/lib64/hw/anc.hal.so": private_library_dependencies("libdmabufheap"),
     # The vendor LLNDK stub exports these names without LIBNATIVEWINDOW versions.
     "vendor/lib64/libMiPhotoFilter.so": blob_fixup()

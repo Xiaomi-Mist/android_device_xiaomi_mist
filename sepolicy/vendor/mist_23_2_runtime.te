@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: Apache-2.0
+
+type vendor_mist_display_param_init, domain;
+type vendor_mist_display_param_init_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(vendor_mist_display_param_init)
+allow vendor_mist_display_param_init vendor_display_vendor_data_file:dir rw_dir_perms;
+allow vendor_mist_display_param_init vendor_display_vendor_data_file:file { create_file_perms link };
+allow vendor_init vendor_display_vendor_data_file:dir create_dir_perms;
+allow { hal_graphics_composer_default vendor_mist_displayfeature } vendor_display_vendor_data_file:dir create_dir_perms;
+allow { hal_graphics_composer_default vendor_mist_displayfeature } vendor_display_vendor_data_file:file create_file_perms;
+
+allow system_server vendor_mist_fingerprint_extension_service:service_manager find;
+
+# Stock CamX and the audio HAL probe battery state.
+allow hal_camera_default vendor_sysfs_battery_supply:file r_file_perms;
+r_dir_file(hal_audio_default, vendor_sysfs_battery_supply)
+
+# The stock TFTP daemon drops its startup capabilities after initialization.
+allow vendor_rfs_access self:capability setpcap;
+
+# Bridge call audio between Qualcomm's existing radio HAL and Android audio.
+type vendor_mist_qti_telephony_app, domain;
+app_domain(vendor_mist_qti_telephony_app)
+binder_use(vendor_mist_qti_telephony_app)
+hal_client_domain(vendor_mist_qti_telephony_app, hal_telephony)
+allow vendor_mist_qti_telephony_app { app_api_service audioserver_service }:service_manager find;
+binder_call(vendor_mist_qti_telephony_app, { audioserver rild })
+binder_call(rild, vendor_mist_qti_telephony_app)
+
+vendor_internal_prop(vendor_mist_audio_receiver_prop)
+set_prop(hal_audio_default, vendor_mist_audio_receiver_prop)

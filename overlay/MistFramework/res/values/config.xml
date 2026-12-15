@@ -1,8 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <resources>
+    <string-array name="config_deviceSpecificSystemServices" translatable="false">
+        <item>com.android.server.mist.MistFingerprintLifecycle</item>
+    </string-array>
+
+    <!-- Panel dimensions from stock Mist DevicesAndroidOverlay. -->
+    <string name="config_mainBuiltInDisplayCutout" translatable="false">M 0,0 H -29 V 118 H 29 V 0 H 0 Z</string>
+    <dimen name="rounded_corner_radius">144px</dimen>
+    <dimen name="rounded_corner_radius_top">144px</dimen>
+    <dimen name="rounded_corner_radius_bottom">144px</dimen>
+    <dimen name="status_bar_height_default">118px</dimen>
+    <dimen name="status_bar_height_portrait">118px</dimen>
+
     <bool name="config_showNavigationBar">true</bool>
 
+    <!-- Use short timed pulses for touch effects when the stock HAL has no predefined effects. -->
+    <integer-array name="config_virtualKeyVibePattern">
+        <item>32</item>
+    </integer-array>
+    <integer-array name="config_clockTickVibePattern">
+        <item>24</item>
+    </integer-array>
+
+    <!-- Let SurfaceFlinger select rates up to 120 Hz without the default 60 Hz render cap. -->
+    <integer name="config_defaultRefreshRate">0</integer>
+    <integer name="config_defaultPeakRefreshRate">120</integer>
+
+    <!-- Preserve the endpoints of the stock panel brightness curve. -->
+    <item name="config_screenBrightnessSettingMinimumFloat" format="float" type="dimen">0.001709819</item>
+    <item name="config_screenBrightnessSettingMaximumFloat" format="float" type="dimen">1.0</item>
+
+    <!-- Match stock Mist: wake the screen when wired power changes. -->
+    <bool name="config_unplugTurnsOnScreen">true</bool>
+
+    <bool name="config_telephony5gStandalone">true</bool>
+    <bool name="config_telephony5gNonStandalone">true</bool>
     <!-- Optical sensor center and radius in the 1080 x 2396 native display mode. -->
     <integer-array name="config_udfps_sensor_props" translatable="false">
         <item>540</item>

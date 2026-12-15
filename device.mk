@@ -18,6 +18,11 @@ PRODUCT_PACKAGES_DEBUG += mist_boot_log
 
 PRODUCT_PACKAGES += \
     MistFrameworkOverlay \
+    MistSettingsOverlay \
+    MistSystemUIOverlay \
+    mist-fingerprint-lifecycle \
+    mist_display_param_init \
+    qtiaudiohalvendorextn \
     MistTelephonyOverlay \
     NfcNci \
     Tag \
@@ -164,5 +169,17 @@ MIST_RECOVERY_TOUCH_FIRMWARE := \
     goodix_firmware.bin
 PRODUCT_COPY_FILES += $(foreach firmware,$(MIST_RECOVERY_TOUCH_FIRMWARE), \
     vendor/xiaomi/mist/proprietary/vendor/firmware/$(firmware):$(TARGET_COPY_OUT_RECOVERY)/root/lib/firmware/$(firmware))
+
+PRODUCT_SYSTEM_SERVER_JARS_EXTRA += system_ext:mist-fingerprint-lifecycle
+
+PRODUCT_SYSTEM_EXT_PROPERTIES += ro.audio.ihaladaptervendorextension_enabled=true
+PRODUCT_SYSTEM_PROPERTIES += \
+    ro.surface_flinger.set_touch_timer_ms=200 \
+    ro.surface_flinger.set_idle_timer_ms=1100 \
+    ro.surface_flinger.use_content_detection_for_refresh_rate=true
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/qti-telephony-sysconfig.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/sysconfig/qti-telephony-sysconfig.xml \
+    $(LOCAL_PATH)/configs/display/DF_Param.defaults.xml:$(TARGET_COPY_OUT_VENDOR)/etc/DF_Param.defaults.xml
 
 $(call inherit-product, vendor/xiaomi/mist/mist-vendor.mk)

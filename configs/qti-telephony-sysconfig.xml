@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<config>
+    <install-in-user-type package="com.qualcomm.qti.telephonyservice">
+        <install-in user-type="SYSTEM" />
+    </install-in-user-type>
+    <!-- The stock feature depends on NtnSatApp, which Lineage does not ship. -->
+    <unavailable-feature name="android.hardware.telephony.satellite" />
+</config>

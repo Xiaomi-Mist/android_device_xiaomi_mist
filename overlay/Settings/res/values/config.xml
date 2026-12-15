@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <!-- Keep the progress ring above the footer around Mist's low sensor. -->
+    <integer name="config_udfpsEnrollProgressBar" translatable="false">32</integer>
+</resources>

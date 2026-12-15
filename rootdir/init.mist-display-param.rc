@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: Apache-2.0
+
+on post-fs-data
+    mkdir /data/vendor/display 0770 system graphics
+    exec_start vendor.mist-display-param-init
+
+service vendor.mist-display-param-init /vendor/bin/mist_display_param_init
+    class core
+    user system
+    group graphics
+    disabled
+    oneshot

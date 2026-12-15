@@ -1,0 +1,10 @@
+type mist_audio_vendor_extension, domain, coredomain;
+type mist_audio_vendor_extension_exec, exec_type, file_type, system_file_type;
+type mist_audio_vendor_extension_service, service_manager_type;
+
+init_daemon_domain(mist_audio_vendor_extension)
+binder_use(mist_audio_vendor_extension)
+add_service(mist_audio_vendor_extension, mist_audio_vendor_extension_service)
+
+allow audioserver mist_audio_vendor_extension_service:service_manager find;
+binder_call(audioserver, mist_audio_vendor_extension)

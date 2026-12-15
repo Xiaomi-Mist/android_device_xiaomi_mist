@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <!-- Match the status bar content inset in stock Mist DevicesOverlay. -->
+    <dimen name="rounded_corner_content_padding">100px</dimen>
+
+    <!-- Native panel pitch in micrometres per pixel from the reported 375.8 xdpi. -->
+    <item name="pixel_pitch" format="float" type="dimen">67.6</item>
+</resources>
