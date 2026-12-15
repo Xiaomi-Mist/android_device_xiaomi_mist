@@ -10,6 +10,7 @@
     <dimen name="rounded_corner_radius">144px</dimen>
     <dimen name="rounded_corner_radius_top">144px</dimen>
     <dimen name="rounded_corner_radius_bottom">144px</dimen>
+    <dimen name="rounded_corner_content_padding">100px</dimen>
     <dimen name="status_bar_height_default">118px</dimen>
     <dimen name="status_bar_height_portrait">118px</dimen>
 

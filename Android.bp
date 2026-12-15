@@ -92,7 +92,9 @@ install_symlink {
 java_library {
     name: "mist-fingerprint-lifecycle",
     srcs: ["fingerprint/MistFingerprintLifecycle.java"],
-    libs: ["services"],
+    // SystemService is in services.core. The final services jar traces references
+    // from this system-server classpath jar during optimization.
+    libs: ["services.core"],
     installable: true,
     system_ext_specific: true,
 }
