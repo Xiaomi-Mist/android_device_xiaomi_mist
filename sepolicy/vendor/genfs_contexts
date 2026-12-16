@@ -33,6 +33,11 @@ genfscon sysfs /devices/virtual/mi_display/disp_feature/disp-DSI-0/disp_param u:
 
 genfscon sysfs /class/power_debug/temp_aware u:object_r:vendor_mist_thermal_control_sysfs:s0
 genfscon sysfs /class/qcom-battery/revchg_bcl u:object_r:vendor_mist_thermal_control_sysfs:s0
+genfscon sysfs /devices/virtual/thermal/thermal_message/sconfig u:object_r:vendor_mist_thermal_control_sysfs:s0
+genfscon sysfs /devices/virtual/thermal/thermal_message/temp_state u:object_r:vendor_mist_thermal_control_sysfs:s0
+genfscon sysfs /devices/virtual/thermal/thermal_message/boost u:object_r:vendor_mist_thermal_control_sysfs:s0
+genfscon sysfs /devices/virtual/thermal/thermal_message/thermal_max_brightness u:object_r:vendor_mist_thermal_control_sysfs:s0
+genfscon sysfs /devices/virtual/thermal/thermal_message/balance_mode u:object_r:vendor_mist_thermal_control_sysfs:s0
 
 genfscon sysfs /kernel/icnss/wlan_en_delay u:object_r:vendor_mist_wlan_boot_sysfs:s0
 genfscon sysfs /kernel/icnss/wpss_boot u:object_r:vendor_mist_wlan_boot_sysfs:s0

@@ -11,6 +11,10 @@ ro.hardware.egl=adreno
 ro.hardware.vulkan=adreno
 vendor.gralloc.enable_snapalloc=1
 
+# Match the stock SDM composition options for this panel.
+vendor.display.disable_excl_rect_partial_fb=1
+vendor.display.disable_offline_rotator=1
+
 # HyperOS uses the TEE for Gatekeeper and retries KeyMint initialization.
 vendor.gatekeeper.is_security_level_spu=0
 vendor.keymint.retry_timer=5
@@ -36,6 +40,9 @@ vendor.usb.diag.func.name=ffs
 
 # The stock radio stack exposes two SIM slots on the global model.
 persist.radio.multisim.config=dsds
+# Xiaomi QCRIL uses these to select its regional configuration.
+ro.vendor.radio.build_region=global
+ro.vendor.radio.build_profile=miui
 persist.vendor.data.mutualex.mode=wifipreferred
 persist.vendor.dpm.vndr.feature=11
 

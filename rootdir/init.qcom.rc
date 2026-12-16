@@ -42,6 +42,9 @@ on post-fs-data
     mkdir /data/vendor/nfc 0770 nfc nfc
     mkdir /data/vendor/nfc/param 0770 nfc nfc
     mkdir /data/vendor/nfc_socket 0770 nfc nfc
+    # Qualcomm Perf HAL stores its target state and display hint data here.
+    mkdir /data/vendor/perfd 0770 root system
+    chmod 2770 /data/vendor/perfd
     mkdir /data/vendor/radio 0770 system radio
     # Seed the read-only reference used by libril-db, never the live database.
     copy /vendor/etc/qcril_database/qcrilNr.db /data/vendor/radio/qcrilNr_prebuilt.db
@@ -50,6 +53,12 @@ on post-fs-data
     write /data/vendor/radio/copy_complete 0
     chown radio radio /data/vendor/radio/copy_complete
     chmod 0660 /data/vendor/radio/copy_complete
+    write /data/vendor/radio/prebuilt_db_support 1
+    chown radio radio /data/vendor/radio/prebuilt_db_support
+    chmod 0400 /data/vendor/radio/prebuilt_db_support
+    write /data/vendor/radio/db_check_done 0
+    chown radio radio /data/vendor/radio/db_check_done
+    chmod 0660 /data/vendor/radio/db_check_done
     mkdir /data/vendor/modem_config 0750 system radio
     exec_start mist-modem-config
     mkdir /data/vendor/sensors 0770 system system
@@ -71,6 +80,13 @@ on early-boot
 on boot
     mkdir /dev/socket/qmux_radio 0770 radio radio
     chmod 2770 /dev/socket/qmux_radio
+    # The thermal message driver is available after vendor modules load.
+    chown system system /sys/class/thermal/thermal_message/sconfig
+    chown system system /sys/class/thermal/thermal_message/temp_state
+    chown system system /sys/class/thermal/thermal_message/boost
+    chmod 0664 /sys/class/thermal/thermal_message/boost
+    chown system system /sys/class/thermal/thermal_message/thermal_max_brightness
+    chown system system /sys/class/thermal/thermal_message/balance_mode
 
 on property:ro.vendor.ril.mbn_copy_completed=1
     write /data/vendor/radio/copy_complete 1
