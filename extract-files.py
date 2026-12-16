@@ -33,6 +33,11 @@ def fix_ims_apk(_context, _file, file_path, *, tmp_dir=None):
 
 blob_fixups = {
     "system_ext/priv-app/ims/ims.apk": blob_fixup().call(fix_ims_apk, need_tmp_dir=False),
+    # Mist's kernel publishes the CPU hotplug event under kernel_kobj.
+    "vendor/etc/perf/commonsysnodesconfigs.xml": blob_fixup().regex_replace(
+        r"(Idx=\"0x3\" Node=\")/sys/module/msm_performance/events/cpu_hotplug",
+        r"\g<1>/sys/kernel/msm_performance/events/cpu_hotplug",
+    ),
     # The optional MIUI camera VM tuning script has no Lineage init domain.
     "vendor/etc/init/vendor.qti.camera.provider-service_64.rc": blob_fixup().regex_replace(
         r"(?m)^on property:vendor\.camera\.vm\.status=\*\n"

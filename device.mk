@@ -85,6 +85,9 @@ PRODUCT_SYSTEM_PROPERTIES += \
 # Match stock radio slot selection and the 5G-capable network default.
 PRODUCT_SYSTEM_EXT_PROPERTIES += ro.telephony.sim_slots.count=2
 PRODUCT_SYSTEM_PROPERTIES += ro.telephony.default_network=33,33 telephony.lteOnCdmaDevice=1
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.vendor.radio.5g=3 \
+    ro.vendor.radio.features_common=3
 
 # The stock HALs and the software codec APEX both register AIDL stores.
 PRODUCT_VENDOR_PROPERTIES += media.c2.hal.selection=aidl
