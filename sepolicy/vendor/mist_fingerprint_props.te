@@ -8,3 +8,6 @@ allow hal_fingerprint_default tee_device:chr_file rw_file_perms;
 # Module identifiers are private to the fingerprint HAL.
 vendor_internal_prop(vendor_mist_fingerprint_info_prop)
 set_prop(hal_fingerprint_default, vendor_mist_fingerprint_info_prop)
+
+# The optical fingerprint HAL requests Qualcomm performance hints.
+hal_client_domain(hal_fingerprint_default, vendor_hal_perf)
