@@ -1965,3 +1965,19 @@ vendor/lib64/libjnihelper.so
 
 # HyperOS 3 call audio bridge
 system_ext/app/QtiTelephonyService/QtiTelephonyService.apk;REQUIRED=qti-telephony-hidl-wrapper|ad2570452f66f8ece65544db77d2f697293645c4
+
+# IMS JNI and CamX runtime libraries
+system_ext/lib64/libSurfaceUtil_jni.so
+system_ext/lib64/libimsmedia_jni.so
+vendor/lib64/libadreno_compiler_cl.so
+vendor/lib64/libaidenoiser.so
+vendor/lib64/libbitmlengine.so
+vendor/lib64/libhdr_stub.so
+vendor/lib64/libjpege.so
+vendor/lib64/libmctfengine_stub.so
+vendor/lib64/libmfGhostDetection.so
+vendor/lib64/libmfec.so
+vendor/lib64/libqll.so
+vendor/lib64/libsfeShiftExtrapolation.so
+vendor/lib64/libswregistrationalgo.so
+vendor/lib64/libvideoml.so

@@ -42,6 +42,8 @@ PRODUCT_PACKAGES += \
     hwservicemanager \
     ims-ext-common \
     ims_ext_common.xml \
+    mist_ims_surface_jni_symlink \
+    mist_ims_media_jni_symlink \
     libcodec2_hidl_plugin \
     libwifi-hal-ctrl \
     mist-load-modules \
