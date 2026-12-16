@@ -117,9 +117,10 @@ service vendor.per_proxy /vendor/bin/pm-proxy
 on property:init.svc.vendor.per_mgr=running
     start vendor.per_proxy
 
-# ICNSS owns Adrastea board data and cold calibration during early boot.
-# Let CNSS connect later so its WLFW client can skip an initialized chip.
 on property:sys.boot_completed=1
+    # Qualcomm PerflocksD waits for this signal before accepting hints.
+    setprop vendor.post_boot.parsed 1
+    # ICNSS owns early Adrastea calibration. Let CNSS connect afterward.
     start cnss-daemon
 
 service cnss-daemon /vendor/bin/cnss-daemon -n -l
