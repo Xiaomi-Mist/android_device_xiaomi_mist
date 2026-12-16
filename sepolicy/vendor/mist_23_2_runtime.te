@@ -18,14 +18,5 @@ r_dir_file(hal_audio_default, vendor_sysfs_battery_supply)
 # The stock TFTP daemon drops its startup capabilities after initialization.
 allow vendor_rfs_access self:capability setpcap;
 
-# Bridge call audio between Qualcomm's existing radio HAL and Android audio.
-type vendor_mist_qti_telephony_app, domain;
-app_domain(vendor_mist_qti_telephony_app)
-binder_use(vendor_mist_qti_telephony_app)
-hal_client_domain(vendor_mist_qti_telephony_app, hal_telephony)
-allow vendor_mist_qti_telephony_app { app_api_service audioserver_service }:service_manager find;
-binder_call(vendor_mist_qti_telephony_app, { audioserver rild })
-binder_call(rild, vendor_mist_qti_telephony_app)
-
 vendor_internal_prop(vendor_mist_audio_receiver_prop)
 set_prop(hal_audio_default, vendor_mist_audio_receiver_prop)
