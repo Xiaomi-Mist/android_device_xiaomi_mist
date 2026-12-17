@@ -11,6 +11,8 @@ on init
 
 on fs
     mount_all --early
+    # Replace the legacy 23.2 label on the persist root before the ADSP starts.
+    restorecon /mnt/vendor/persist
 
 on post-fs
     exec u:r:vendor_modprobe:s0 -- /vendor/bin/mist-load-modules

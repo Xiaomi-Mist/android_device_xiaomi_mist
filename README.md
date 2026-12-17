@@ -25,6 +25,30 @@ adaptation to the verified HyperOS 4 APK and checks all four call sites.
 Follow the kernel repository's instructions to stage the stock kernel and
 matching module set before building.
 
+## Modem firmware
+
+The Global HyperOS 3 modem from `OS3.0.304.0.WPUMIXM` was tested on Mist
+with LineageOS 24.0 and the existing HyperOS 4 companion firmware. The device
+registered on Digi LTE and passed an HTTPS connectivity check over mobile data.
+
+Use `images/NON-HLOS.bin` from the Global HyperOS 3 fastboot archive. Its
+SHA-256 is
+`04ad8018133ac3bc3eed85100aa036d176a0fc0a8dd962529e62439cca7a3c6f`.
+The current LineageOS OTA preserves the modem already installed on its target
+slot. An update to the other slot uses the modem firmware installed there.
+`gsm.version.baseband` reported the same version string for both images.
+
+For a firmware-inclusive OTA, stage that input locally as `modem.img` using
+LineageOS extract-utils firmware packaging (`NON-HLOS.bin:modem.img;AB` in
+`proprietary-firmware.txt`, with the input pinned). Keep the HyperOS 4
+`pvmfw` required by this tree's AVB descriptor. Check the generated
+`RADIO/modem.img` and OTA partition list before release. The data and modem
+NV partitions must stay outside the payload. The release path also needs
+validation across both slots, including compatibility and rollback checks.
+Until redistribution permission is established, provide the archive version
+and checksum and have builders and installers obtain the image from Xiaomi's
+stock package.
+
 The listener comes from the working Mist 23.2 vendor tree. Stage it once from
 the root of the LineageOS checkout. The extractor preserves and checks this
 pinned file on subsequent extractions.
