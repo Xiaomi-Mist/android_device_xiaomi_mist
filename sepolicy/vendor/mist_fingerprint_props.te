@@ -11,3 +11,4 @@ set_prop(hal_fingerprint_default, vendor_mist_fingerprint_info_prop)
 
 # The optical fingerprint HAL requests Qualcomm performance hints.
 hal_client_domain(hal_fingerprint_default, vendor_hal_perf)
+allow vendor_hal_perf_default hal_fingerprint_default:dir search;

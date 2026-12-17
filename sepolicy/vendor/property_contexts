@@ -34,3 +34,4 @@ persist.vendor.sensors.used.framebuffer    u:object_r:vendor_mist_sensor_framebu
 
 vendor.camera.vm.status u:object_r:vendor_mist_camera_hal_prop:s0 exact string
 vendor.audio.voice.receiver.status    u:object_r:vendor_mist_audio_receiver_prop:s0 exact enum on off
+persist.vendor.remoteauth.config      u:object_r:vendor_mist_remoteauth_config_prop:s0 exact int

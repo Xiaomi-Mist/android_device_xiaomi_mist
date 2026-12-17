@@ -166,6 +166,8 @@ allow { nfc hal_secure_element_default } vendor_mist_tms_nfc_service:service_man
 
 # MiWeaver opens its secure application through the Qualcomm connector.
 hal_client_domain(hal_weaver_default, vendor_hal_qteeconnector)
+vendor_internal_prop(vendor_mist_remoteauth_config_prop)
+set_prop(hal_weaver_default, vendor_mist_remoteauth_config_prop)
 type vendor_mist_miweaver_service, hal_service_type, protected_service, service_manager_type;
 allow hal_weaver_default vendor_mist_miweaver_service:service_manager { add find };
 neverallow { domain -hal_weaver_default } vendor_mist_miweaver_service:service_manager add;
