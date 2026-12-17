@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
+
+allow hal_lineage_health_default vendor_sysfs_battery_supply:dir search;
+allow hal_lineage_health_default vendor_sysfs_battery_supply:file { getattr open read write };

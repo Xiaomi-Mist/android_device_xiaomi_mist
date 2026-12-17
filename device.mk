@@ -34,6 +34,7 @@ PRODUCT_PACKAGES += \
     android.hardware.fastboot-service.example_recovery \
     android.hardware.health-service.qti \
     android.hardware.health-service.qti_recovery \
+    vendor.lineage.health-service.default \
     audio.bluetooth.default \
     audio.r_submix.default \
     audio.usb.default \
@@ -177,6 +178,12 @@ MIST_RECOVERY_TOUCH_FIRMWARE := \
     goodix_firmware.bin
 PRODUCT_COPY_FILES += $(foreach firmware,$(MIST_RECOVERY_TOUCH_FIRMWARE), \
     vendor/xiaomi/mist/proprietary/vendor/firmware/$(firmware):$(TARGET_COPY_OUT_RECOVERY)/root/lib/firmware/$(firmware))
+
+# The stock Qualcomm battery class exposes input suspend, with 0 allowing input.
+$(call soong_config_set,lineage_health,charging_control_charging_path,/sys/class/qcom-battery/input_suspend)
+$(call soong_config_set,lineage_health,charging_control_charging_enabled,0)
+$(call soong_config_set,lineage_health,charging_control_charging_disabled,1)
+$(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,false)
 
 PRODUCT_SYSTEM_SERVER_JARS_EXTRA += system_ext:mist-fingerprint-lifecycle
 

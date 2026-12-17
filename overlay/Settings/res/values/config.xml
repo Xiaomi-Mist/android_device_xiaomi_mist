@@ -3,4 +3,6 @@
 <resources>
     <!-- Keep the progress ring above the footer around Mist's low sensor. -->
     <integer name="config_udfpsEnrollProgressBar" translatable="false">32</integer>
+    <bool name="config_show_smooth_display">true</bool>
+    <bool name="config_show_min_refresh_rate_switch">true</bool>
 </resources>
