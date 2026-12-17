@@ -197,7 +197,7 @@ binder_use(hal_vibrator_default)
 vendor_internal_prop(vendor_mist_radio_cta_prop)
 set_prop(rild, vendor_mist_radio_cta_prop)
 
-# QCRIL publishes the stock OEM aliases under a vendor-private label.
+# Xiaomi QCRIL reads back the OEM IMEI aliases.
 vendor_internal_prop(vendor_mist_radio_identity_prop)
 set_prop(rild, vendor_mist_radio_identity_prop)
 get_prop(rild, boot_status_prop)

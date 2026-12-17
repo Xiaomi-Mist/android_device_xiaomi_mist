@@ -26,8 +26,6 @@ ro.vendor.oem.ctacode        u:object_r:vendor_mist_radio_cta_prop:s0 exact stri
 ro.vendor.oem.imei           u:object_r:vendor_mist_radio_identity_prop:s0 exact string
 ro.vendor.oem.imei1          u:object_r:vendor_mist_radio_identity_prop:s0 exact string
 ro.vendor.oem.imei2          u:object_r:vendor_mist_radio_identity_prop:s0 exact string
-ro.vendor.oem.psno           u:object_r:vendor_mist_radio_identity_prop:s0 exact string
-ro.vendor.oem.sno            u:object_r:vendor_mist_radio_identity_prop:s0 exact string
 persist.vendor.oem.cta_code  u:object_r:vendor_mist_radio_cta_prop:s0 exact string
 ro.vendor.ril.oem.btmac      u:object_r:vendor_mist_bt_address_prop:s0 exact string
 ro.vendor.ril.oem.wifimac    u:object_r:vendor_mist_cnss_address_prop:s0 exact string
