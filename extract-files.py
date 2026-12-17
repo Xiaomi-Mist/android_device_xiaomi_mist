@@ -32,6 +32,11 @@ def fix_ims_apk(_context, _file, file_path, *, tmp_dir=None):
 
 
 blob_fixups = {
+    # Lineage's 4 s / 8 s debounce timers must fit in the retained lux history.
+    "product/etc/displayconfig/display_id_4630947209283464321.xml": blob_fixup().regex_replace(
+        r"<ambientLightHorizonLong>3000</ambientLightHorizonLong>",
+        "<ambientLightHorizonLong>10000</ambientLightHorizonLong>",
+    ),
     "system_ext/priv-app/ims/ims.apk": blob_fixup().call(fix_ims_apk, need_tmp_dir=False),
     # Mist's kernel publishes the CPU hotplug event under kernel_kobj.
     "vendor/etc/perf/commonsysnodesconfigs.xml": blob_fixup().regex_replace(
