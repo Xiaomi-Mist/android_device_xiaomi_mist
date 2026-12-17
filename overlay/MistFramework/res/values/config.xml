@@ -37,6 +37,7 @@
 
     <bool name="config_telephony5gStandalone">true</bool>
     <bool name="config_telephony5gNonStandalone">true</bool>
+    <bool name="config_device_volte_available">true</bool>
     <!-- Optical sensor center and radius in the 1080 x 2396 native display mode. -->
     <integer-array name="config_udfps_sensor_props" translatable="false">
         <item>540</item>

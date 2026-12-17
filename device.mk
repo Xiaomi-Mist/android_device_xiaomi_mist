@@ -16,6 +16,9 @@ TARGET_USES_VULKAN := true
 PRODUCT_SOONG_NAMESPACES += hardware/qcom-caf/bootctrl
 PRODUCT_PACKAGES_DEBUG += mist_boot_log
 
+PRODUCT_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay-no-rro
+PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += $(LOCAL_PATH)/overlay-no-rro
+
 PRODUCT_PACKAGES += \
     MistFrameworkOverlay \
     MistSettingsOverlay \
