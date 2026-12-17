@@ -28,15 +28,6 @@
     <integer name="config_defaultRefreshRate">0</integer>
     <integer name="config_defaultPeakRefreshRate">120</integer>
 
-    <!-- Hold 60 Hz near minimum brightness to avoid a visible panel gamma jump. -->
-    <integer name="config_defaultRefreshRateInZone">60</integer>
-    <integer-array name="config_brightnessThresholdsOfPeakRefreshRate" translatable="false">
-        <item>4</item>
-    </integer-array>
-    <integer-array name="config_ambientThresholdsOfPeakRefreshRate" translatable="false">
-        <item>-1</item>
-    </integer-array>
-
     <!-- Preserve the endpoints of the stock panel brightness curve. -->
     <item name="config_screenBrightnessSettingMinimumFloat" format="float" type="dimen">0.001709819</item>
     <item name="config_screenBrightnessSettingMaximumFloat" format="float" type="dimen">1.0</item>
