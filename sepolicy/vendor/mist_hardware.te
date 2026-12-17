@@ -175,16 +175,20 @@ type mi_thermald, domain;
 type mi_thermald_exec, exec_type, vendor_file_type, file_type;
 type vendor_mist_thermal_data_file, file_type, data_file_type;
 type vendor_mist_thermal_control_sysfs, fs_type, sysfs_type;
+type vendor_mist_thermal_boost_sysfs, fs_type, sysfs_type;
 vendor_internal_prop(vendor_mist_thermal_data_prop)
 init_daemon_domain(mi_thermald)
 r_dir_file(mi_thermald, { sysfs sysfs_thermal sysfs_batteryinfo sysfs_leds })
 allow mi_thermald { sysfs_devices_system_cpu sysfs_thermal vendor_mist_thermal_control_sysfs }:file rw_file_perms;
+allow mi_thermald vendor_mist_thermal_boost_sysfs:file rw_file_perms;
 allow mi_thermald vendor_mist_thermal_data_file:dir create_dir_perms;
 allow mi_thermald vendor_mist_thermal_data_file:file create_file_perms;
 allow mi_thermald self:capability { chown fowner fsetid };
 allow mi_thermald self:global_capability2_class_set { block_suspend wake_alarm };
 set_prop(mi_thermald, vendor_mist_thermal_data_prop)
 allow vendor_init vendor_mist_thermal_control_sysfs:file setattr;
+allow vendor_init vendor_mist_thermal_boost_sysfs:file setattr;
+allow vendor_hal_perf_default vendor_mist_thermal_boost_sysfs:file { getattr open read write };
 
 type vendor_mist_wlan_boot_sysfs, fs_type, sysfs_type;
 allow vendor_init vendor_mist_wlan_boot_sysfs:file { open write };

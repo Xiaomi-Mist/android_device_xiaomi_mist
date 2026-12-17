@@ -35,7 +35,7 @@ genfscon sysfs /class/power_debug/temp_aware u:object_r:vendor_mist_thermal_cont
 genfscon sysfs /class/qcom-battery/revchg_bcl u:object_r:vendor_mist_thermal_control_sysfs:s0
 genfscon sysfs /devices/virtual/thermal/thermal_message/sconfig u:object_r:vendor_mist_thermal_control_sysfs:s0
 genfscon sysfs /devices/virtual/thermal/thermal_message/temp_state u:object_r:vendor_mist_thermal_control_sysfs:s0
-genfscon sysfs /devices/virtual/thermal/thermal_message/boost u:object_r:vendor_mist_thermal_control_sysfs:s0
+genfscon sysfs /devices/virtual/thermal/thermal_message/boost u:object_r:vendor_mist_thermal_boost_sysfs:s0
 genfscon sysfs /devices/virtual/thermal/thermal_message/thermal_max_brightness u:object_r:vendor_mist_thermal_control_sysfs:s0
 genfscon sysfs /devices/virtual/thermal/thermal_message/balance_mode u:object_r:vendor_mist_thermal_control_sysfs:s0
 
