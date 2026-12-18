@@ -24,9 +24,9 @@
         <item>24</item>
     </integer-array>
 
-    <!-- Let SurfaceFlinger select rates up to 120 Hz without the default 60 Hz render cap. -->
+    <!-- Default to 60 Hz and allow 120 Hz when Smooth Display is enabled. -->
     <integer name="config_defaultRefreshRate">0</integer>
-    <integer name="config_defaultPeakRefreshRate">120</integer>
+    <integer name="config_defaultPeakRefreshRate">60</integer>
 
     <!-- Preserve the endpoints of the stock panel brightness curve. -->
     <item name="config_screenBrightnessSettingMinimumFloat" format="float" type="dimen">0.001709819</item>
