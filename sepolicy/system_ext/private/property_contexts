@@ -15,3 +15,8 @@ RUNTIME_OVERRIDE_OPENCL_MEM_TYPE        u:object_r:camera_config_prop:s0 exact s
 ro.cust.test                    u:object_r:exported_system_prop:s0 exact string
 ro.mi.os.version.incremental    u:object_r:exported_system_prop:s0 exact string
 ro.miui.customized.region       u:object_r:exported_system_prop:s0 exact string
+
+# Match stock labels for QCRIL's optional property lookups.
+ro.fota.oem                     u:object_r:exported_default_prop:s0 exact string
+ro.miui.ui.version.code         u:object_r:exported_system_prop:s0 exact string
+ro.product.marketname           u:object_r:build_prop:s0 exact string
